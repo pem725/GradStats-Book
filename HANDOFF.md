@@ -94,6 +94,9 @@ all IBM-only commands, all now falling back cleanly rather than publishing.
 ## Log
 
 <!-- newest first; sync/handoff.py writes here -->
+- **CLAIM** `2026-11-28 04:39:25` claude — Pushing the ch08 confidence-interval section [at 1a8e120 (uncommitted changes present)]
+- **RELEASE** `2026-11-09 09:43:07` claude — CI section in ch08 with 4-language figure (R/SPSS-via-PSPP scatter/Julia/Python), single-chapter render exit 0, 0 fallbacks, fig xref resolves. CLAUDE.md tab rule changed: new figures get all 4 tabs. NOT committed, NOT pushed. [at 1a8e120 (uncommitted changes present)]
+- **CLAIM** `2026-11-09 09:39:51` claude — Adding the CI section to ch08 with a four-language figure (R/SPSS/Julia/Python); single-chapter render only [at 1a8e120 (uncommitted changes present)]
 - **RELEASE** `2026-09-25 02:18:25` claude — _engines.R now falls back on PSPP failure (was only on missing binary) + filters matplotlib's non-interactive warning. 0 raw errors, 0 temp paths across the 4 chapters. Pushed. [at 1144797]
 - **CLAIM** `2026-09-25 02:11:48` claude — Making _engines.R fall back on a PSPP error instead of publishing it [at dd932e1]
 - **RELEASE** `2026-09-24 21:06:15` codex — SPSS kit now has Windows/Mac starters that set the extracted folder path in every chapter file; zip builds (748 KB, 34 chapter files), extracted Mac starter and PSPP setup check passed (mean 67.99) from a path with spaces; 03-CTmeasures ran standalone. Windows starter not executed here; IBM SPSS still needs Jeff's run. Kit changes included in 7153e1b and 0d73127; not pushed. [at 0d73127]

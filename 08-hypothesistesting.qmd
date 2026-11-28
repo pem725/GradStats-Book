@@ -16,6 +16,7 @@ Everything else in this chapter is commentary on that one sentence.
 2.  Learn the mechanics of a significance test so you can compute and read one.
 3.  Distinguish Type I from Type II error, and understand what $\alpha$ buys you.
 4.  Appreciate why rejecting the null is weak evidence for your theory - and why we do it anyway.
+5.  Build a confidence interval and use it to read off the result of any two-tailed test.
 
 ## First, Why We Test Anything at All
 
@@ -218,6 +219,126 @@ Because we are guessing about a population from a sample, we can guess wrong in 
 
 A **Type I error** is a false alarm: we shout "effect!" when nothing is there. Its rate is exactly the $\alpha$ we chose - that is what $\alpha = .05$ *means*. A **Type II error** is a miss: we shrug "nothing here" when something really is. Three things push a test toward the correct-rejection cell: a **bigger true difference**, **less variability**, and a **larger sample**. That correct-rejection probability, $1-\beta$, is called **power**, and it gets its own chapter ([Statistical Power](09-statisticalpower.qmd)).
 
+## The Same Question, Asked as an Interval
+
+So far we have asked a yes-or-no question: is 22 far enough from 20 to doubt the null? There is a second way to use the very same numbers, and many researchers find it more useful. Instead of testing one value, we ask which population means are *plausible* given what we saw. The answer is a **confidence interval**.
+
+A 95% confidence interval for the mean is built from the two pieces you already have, the sample mean and its standard error:
+
+$$\bar{x} \pm 1.96 \times \frac{\sigma}{\sqrt{n}}$$
+
+The 1.96 is the same critical value we used for the two-tailed test. That is not a coincidence, and it is the heart of this section.
+
+Go back to our worked example. With $\bar{x} = 22$, $\sigma = 4$, and $n = 4$, the standard error is $4 / \sqrt{4} = 2$, so the interval is $22 \pm 1.96 \times 2$, or roughly 18.1 to 25.9. The null value, 20, sits comfortably inside it.
+
+**An interval and a test give the same answer.** A two-tailed test at $\alpha = .05$ rejects a null value exactly when that value falls *outside* the 95% interval, and fails to reject it exactly when the value falls *inside*. Our test of $\mu = 20$ gave $z = (22 - 20) / 2 = 1.0$, well short of 1.96, so we failed to reject. The interval tells the same story: 20 is one of the plausible values. But the interval tells us more. It also says that 19, 24, and 25 are plausible, while 17 and 27 are not. One interval quietly runs every two-tailed test you might have wanted, all at once. That is why we lean toward reporting intervals: a test hands you a single verdict about a single value, while the interval shows you the whole range the data can live with.
+
+**More data makes the interval narrower, but slowly.** Sample size enters through $\sqrt{n}$, not $n$. Suppose we repeat the study with four times as many people, $n = 16$, and happen to get the same mean of 22. The standard error becomes $4 / \sqrt{16} = 1$, half of what it was, and the interval shrinks to $22 \pm 1.96$, or about 20.04 to 23.96. Quadrupling the sample cut the width in half, not to a quarter. This is one of the most common slips students make, and it matters in practice: if you want an interval half as wide, you need four times the data, and if you want it a third as wide, you need nine times the data.
+
+Now look at what happened to the null value. At $n = 16$, the interval no longer contains 20, and sure enough the test agrees: $z = (22 - 20) / 1 = 2.0$, past the 1.96 line, so we reject. Nothing about the effect changed. The sample mean is 22 in both studies. All that changed was how precisely we measured it. Keep that example in your pocket; it comes back in a big way when we discuss Meehl's second point below, and again in [Statistical Power](09-statisticalpower.qmd).
+
+@fig-ci-width puts the two studies side by side.
+
+::: {.panel-tabset}
+### R
+```{r}
+# The same study run twice: same mean (22), same sigma (4), different n
+ci_df <- tibble(n = c(4, 16)) |>
+  mutate(
+    xbar  = 22,
+    sigma = 4,
+    se    = sigma / sqrt(n),             # standard error shrinks with sqrt(n)
+    lower = xbar - qnorm(0.975) * se,    # 95% interval: mean +/- 1.96 SE
+    upper = xbar + qnorm(0.975) * se,
+    study = fct_inorder(sprintf("n = %d", n))   # n = 4 at the bottom
+  )
+
+ci_df |> select(n, se, lower, upper) |> round2()
+```
+
+```{r}
+#| label: fig-ci-width
+#| fig-cap: "The same sample mean (22) from two studies, one with n = 4 and one with n = 16. Quadrupling the sample halves the width of the 95% interval. The red line is the null value, 20: the wide interval contains it, so the test fails to reject; the narrow one just clears it, by 0.04, so the test rejects."
+# Draw each interval, with the null value as a dashed line
+ggplot(ci_df, aes(x = xbar, y = study)) +
+  # the null value we tested earlier in the chapter
+  geom_vline(xintercept = 20, linetype = "dashed", colour = "red") +
+  geom_errorbar(aes(xmin = lower, xmax = upper), width = 0.15, linewidth = 1,
+                orientation = "y") +
+  geom_point(size = 3) +
+  annotate("text", x = 20, y = 2.4, label = "H[0]: mu == 20", parse = TRUE,
+           colour = "red", hjust = 1.1) +
+  labs(x = "population mean", y = NULL) +
+  theme_book()
+```
+### SPSS
+```{pspp}
+* The same study twice: same mean (22) and sigma (4), n = 4 then n = 16.
+* One row per point we want to draw: side = -1 is the lower end of the
+* 95% interval, 0 is the mean, +1 is the upper end.
+DATA LIST FREE /n xbar sigma side.
+BEGIN DATA
+4  22 4 -1
+4  22 4  0
+4  22 4  1
+16 22 4 -1
+16 22 4  0
+16 22 4  1
+END DATA.
+
+COMPUTE se = sigma / SQRT(n).
+COMPUTE value = xbar + side * IDF.NORMAL(0.975, 0, 1) * se.
+FORMATS n side (F3.0) se value (F8.2).
+VALUE LABELS side -1 'lower end' 0 'mean' 1 'upper end'.
+LIST VARIABLES=n side se value.
+
+* PSPP has no error-bar chart, so we plot the three points of each
+* interval against n: each study becomes a row of three dots, coloured
+* by which point it is.
+GRAPH /SCATTERPLOT(BIVAR) = value WITH n BY side.
+```
+### Julia
+```{julia}
+using DataFrames, Distributions, Plots
+
+# The same study twice: same mean (22) and sigma (4), n = 4 then n = 16
+ci = DataFrame(n = [4, 16], xbar = 22, sigma = 4)
+ci.se    = ci.sigma ./ sqrt.(ci.n)                  # SE shrinks with sqrt(n)
+ci.lower = ci.xbar .- quantile(Normal(), 0.975) .* ci.se
+ci.upper = ci.xbar .+ quantile(Normal(), 0.975) .* ci.se
+println(transform(ci, [:se, :lower, :upper] .=> (x -> round.(x, digits = 2)), renamecols = false))
+
+scatter(ci.xbar, ["n = 4", "n = 16"], xerror = ci.upper .- ci.xbar,
+        legend = false, markersize = 6, color = :black,
+        xlabel = "population mean")
+vline!([20], linestyle = :dash, color = :red)        # the null value
+```
+### Python
+```{python}
+import pandas as pd
+from scipy.stats import norm
+import matplotlib.pyplot as plt
+
+# The same study twice: same mean (22) and sigma (4), n = 4 then n = 16
+ci = pd.DataFrame({"n": [4, 16], "xbar": 22, "sigma": 4})
+ci["se"]    = ci["sigma"] / ci["n"] ** 0.5          # SE shrinks with sqrt(n)
+ci["lower"] = ci["xbar"] - norm.ppf(0.975) * ci["se"]
+ci["upper"] = ci["xbar"] + norm.ppf(0.975) * ci["se"]
+print(ci.round(2))
+
+labels = [f"n = {n}" for n in ci["n"]]
+plt.errorbar(ci["xbar"], labels, xerr=ci["upper"] - ci["xbar"],
+             fmt="o", color="black", capsize=6)
+plt.axvline(20, linestyle="--", color="red")        # the null value
+plt.xlabel("population mean")
+plt.show()
+```
+:::
+
+A word on interpretation, because this one trips up experienced researchers too. The "95%" describes the *method*, not any single interval. If you ran the study many times and built an interval each time, about 95% of those intervals would capture the true population mean. Any one interval either contains $\mu$ or it does not; we just do not know which. (PEM) I tell students to read a confidence interval as "the values my data are compatible with," which keeps you honest without tying you in knots.
+
+When $\sigma$ is unknown and estimated from the sample, which is nearly always, the recipe is the same except that 1.96 is replaced by a critical value from the $t$ distribution. The link between the interval and the test does not change.
+
 ## Now the Uncomfortable Part
 
 You could stop here, pass most stats exams, and go on to (mis)use significance tests for the rest of your career like everyone else. But we promised you the *why*, so buckle up. There are many detractors of null hypothesis significance testing (NHST), but none more insightful or knowledgeable than **Paul Meehl** [@Meehl1967]. His critique deserves your full attention.
@@ -248,7 +369,7 @@ And pragmatically: since NHST tends to be the **gate-keeper of social-science fi
 
 ::: {.callout-important}
 ## Estimation vs. testing - and the alternatives to the ritual
-Notice that this whole chapter answered a **testing** question ("is it different from the null?") and never really an **estimation** one ("what *is* the effect, and how sure am I?"). Those are different questions, and modern practice increasingly leads with estimation. You are not stuck with the normal-curve $p$-value, either: a **permutation test** gets you a $p$-value with no distributional assumption, a **bootstrap** interval tests by simply excluding the null, and a **Bayesian** analysis reports the posterior probability of your hypothesis directly (via a credible interval or a ROPE). We build all three - and draw the estimation-vs-testing line sharply - in [Beyond the Normal Curve](20-beyond.qmd).
+Most of this chapter answered a **testing** question ("is it different from the null?"). The confidence interval section answered an **estimation** one ("what *is* the effect, and how sure am I?"), and showed that the two are tied together. Modern practice increasingly leads with estimation. You are not stuck with the normal-curve $p$-value, either: a **permutation test** gets you a $p$-value with no distributional assumption, a **bootstrap** interval tests by simply excluding the null, and a **Bayesian** analysis reports the posterior probability of your hypothesis directly (via a credible interval or a ROPE). We build all three - and draw the estimation-vs-testing line sharply - in [Beyond the Normal Curve](20-beyond.qmd).
 :::
 
 ## Challenge
@@ -263,7 +384,9 @@ A commuter claims her average drive is 24.3 minutes. You suspect it is longer. O
 3.  At $\alpha = .05$, what do you decide - and state the decision using the correct language (reject / fail to reject).
 4.  Now the hard part: write one sentence explaining what your p-value **does** mean, and one sentence explaining what a naive reader would **wrongly** think it means.
 
-If you can do step 4 cleanly, you understand hypothesis testing better than many working researchers.
+5.  A researcher reports a 95% confidence interval of [48.2, 55.6]. Without computing anything, would a two-tailed test at $\alpha = .05$ reject $H_0: \mu = 50$? Would it reject $H_0: \mu = 45$? Explain in one sentence each.
+
+If you can do steps 4 and 5 cleanly, you understand hypothesis testing better than many working researchers.
 :::
 
 ## Where We Go Next
