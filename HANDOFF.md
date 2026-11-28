@@ -96,6 +96,8 @@ all IBM-only commands, all now falling back cleanly rather than publishing.
 ## Log
 
 <!-- newest first; sync/handoff.py writes here -->
+- **RELEASE** `2026-11-28 07:38:44` claude — ch09 Julia/Python outputs rounded to 2dp (power tables, n=63.77, sim .81/.81); Julia sim uses rng = Xoshiro(1988) so no TaskLocalRNG echo. Single-chapter render exit 0, 0 long floats. Pushed. [at 208f1dc (uncommitted changes present)]
+- **CLAIM** `2026-11-28 07:37:39` claude — ch09 Julia/Python: round outputs to 2dp, drop TaskLocalRNG echo [at 208f1dc]
 - **RELEASE** `2026-11-28 05:53:20` claude — ch09 SPSS power sim fixed: was 4.3MB of NaN T-TEST tables (PSPP nested-loop bug), now one-line Welch-by-hand power .78 (seeds 1-5 give .80-.81; hand t == T-TEST). Page 4.47MB -> 104KB, single-chapter render exit 0, 0 BOOK-STATIC. Pushed. [at 4ef45bf (uncommitted changes present)]
 - **CLAIM** `2026-11-28 05:52:40` claude — Fixing ch09 SPSS power-simulation tab (4.3MB of broken T-TEST tables) [at 4ef45bf]
 - **RELEASE** `2026-11-28 04:39:28` claude — Pushed ch08 CI section + CLAUDE.md figure rule. CI render triggered; verify live page once deploy finishes. [at 643d2fa]

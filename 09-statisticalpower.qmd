@@ -107,7 +107,8 @@ function power_t(n, delta, alpha)
     ccdf(NoncentralT(df, ncp), crit) + cdf(NoncentralT(df, ncp), -crit)
 end
 
-[power_t(30, 0.5, a) for a in (0.01, 0.05, 0.10)]
+powers = [power_t(30, 0.5, a) for a in (0.01, 0.05, 0.10)]
+round.(powers; digits = 2)          # two decimals, as in the R tab
 ```
 ### Python
 ```{python}
@@ -115,7 +116,8 @@ from statsmodels.stats.power import TTestIndPower
 
 # Hold the effect (d = 0.5) and n = 30 per group; vary alpha
 analysis = TTestIndPower()
-[analysis.power(effect_size=0.5, nobs1=30, alpha=a) for a in (0.01, 0.05, 0.10)]
+powers = [analysis.power(effect_size=0.5, nobs1=30, alpha=a) for a in (0.01, 0.05, 0.10)]
+[round(float(p), 2) for p in powers]   # two decimals, as in the R tab
 ```
 :::
 
@@ -157,7 +159,8 @@ function power_t(n, delta, alpha)
 end
 
 # Hold effect (d = 0.5) and alpha (.05); vary n per group
-[power_t(n, 0.5, 0.05) for n in (20, 50, 100)]
+powers = [power_t(n, 0.5, 0.05) for n in (20, 50, 100)]
+round.(powers; digits = 2)
 ```
 ### Python
 ```{python}
@@ -165,7 +168,8 @@ from statsmodels.stats.power import TTestIndPower
 analysis = TTestIndPower()
 
 # Hold effect (d = 0.5) and alpha (.05); vary n per group
-[analysis.power(effect_size=0.5, nobs1=n, alpha=0.05) for n in (20, 50, 100)]
+powers = [analysis.power(effect_size=0.5, nobs1=n, alpha=0.05) for n in (20, 50, 100)]
+[round(float(p), 2) for p in powers]
 ```
 :::
 
@@ -203,7 +207,8 @@ function power_t(n, delta, alpha)
 end
 using Roots
 # Solve for the n that delivers 80% power at d = 0.5, alpha = .05
-find_zero(n -> power_t(n, 0.5, 0.05) - 0.80, (5.0, 500.0))
+n_needed = find_zero(n -> power_t(n, 0.5, 0.05) - 0.80, (5.0, 500.0))
+round(n_needed; digits = 2)          # per group; round up to 64 people
 ```
 ### Python
 ```{python}
@@ -211,7 +216,8 @@ from statsmodels.stats.power import TTestIndPower
 analysis = TTestIndPower()
 
 # Leave nobs1 out and let statsmodels solve for it
-analysis.solve_power(effect_size=0.5, alpha=0.05, power=0.80)
+n_needed = analysis.solve_power(effect_size=0.5, alpha=0.05, power=0.80)
+round(float(n_needed), 2)   # per group; round up to 64 people
 ```
 :::
 
@@ -279,14 +285,14 @@ DESCRIPTIVES VARIABLES = hit /STATISTICS = MEAN.
 ### Julia
 ```{julia}
 using Random, Distributions, HypothesisTests, Statistics
-Random.seed!(1988)
+rng = Xoshiro(1988)                  # a seeded generator of our own, like Python's
 effect, n = 0.5, 64
 
-hits = [pvalue(UnequalVarianceTTest(rand(Normal(0, 1), n),
-                                    rand(Normal(effect, 1), n))) < 0.05
+hits = [pvalue(UnequalVarianceTTest(rand(rng, Normal(0, 1), n),
+                                    rand(rng, Normal(effect, 1), n))) < 0.05
         for _ in 1:2000]
 
-mean(hits)      # simulated power ~ 0.80
+round(mean(hits); digits = 2)        # simulated power ~ 0.80
 ```
 ### Python
 ```{python}
@@ -300,7 +306,7 @@ hits = [stats.ttest_ind(rng.normal(0, 1, n),
                         rng.normal(effect, 1, n)).pvalue < 0.05
         for _ in range(2000)]
 
-np.mean(hits)   # simulated power ~ 0.80
+round(float(np.mean(hits)), 2)   # simulated power ~ 0.80
 ```
 :::
 
