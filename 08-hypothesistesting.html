@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -95,18 +95,19 @@ div.csl-indent {
 <link href="./07-covariance.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-3f418c0a1af92b3d03a8c930c3125fbd.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-3f418c0a1af92b3d03a8c930c3125fbd.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-3f418c0a1af92b3d03a8c930c3125fbd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-9c3a1e1c6575ec7941e65798f543bd82.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-9c3a1e1c6575ec7941e65798f543bd82.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-9c3a1e1c6575ec7941e65798f543bd82.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9f81b294e6f18d122205c2c007dfa12d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-434e9799b86708e0ec490f5549c049df.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-9f81b294e6f18d122205c2c007dfa12d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-3bb05aa0c057fc06927df7ad034ef472.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -167,7 +168,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -190,6 +191,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -219,13 +221,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -319,6 +327,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -333,13 +342,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-zdistribution.html">Making Inferences with Data</a></li><li class="breadcrumb-item"><a href="./08-hypothesistesting.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Testing Hypotheses with Data</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-zdistribution.html">Making Inferences with Data</a></li><li class="breadcrumb-item"><a href="./08-hypothesistesting.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Testing Hypotheses with Data</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -350,13 +359,13 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Statistics by Us for You</a> 
         <div class="sidebar-tools-main">
     <a href="https://github.com/pem725/GradStats-Book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -399,13 +408,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">The Basics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">The Basics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-distributions.html" class="sidebar-item-text sidebar-link">
@@ -434,13 +440,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Making Inferences with Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Making Inferences with Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-zdistribution.html" class="sidebar-item-text sidebar-link">
@@ -469,13 +472,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Checking Our Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Checking Our Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./10-reliability.html" class="sidebar-item-text sidebar-link">
@@ -498,13 +498,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Preparing Our Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Preparing Our Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./31-datareduction.html" class="sidebar-item-text sidebar-link">
@@ -515,13 +512,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Using Models</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Using Models</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./12-GLMcovariance.html" class="sidebar-item-text sidebar-link">
@@ -574,13 +568,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Latent Variable Models</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Latent Variable Models</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./28-sem.html" class="sidebar-item-text sidebar-link">
@@ -609,13 +600,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Causal Inference</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Causal Inference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./33-causal.html" class="sidebar-item-text sidebar-link">
@@ -626,13 +614,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
- <span class="menu-text">Beyond the Normal Curve</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Beyond the Normal Curve</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./20-beyond.html" class="sidebar-item-text sidebar-link">
@@ -643,13 +628,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true">
- <span class="menu-text">Displaying Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Displaying Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./21-graphics.html" class="sidebar-item-text sidebar-link">
@@ -666,13 +648,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true">
- <span class="menu-text">Statistics in the Wild</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Statistics in the Wild</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./23-sportspage.html" class="sidebar-item-text sidebar-link">
@@ -701,13 +680,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true">
- <span class="menu-text">The Methods in Practice</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">The Methods in Practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./27-methods-showcase.html" class="sidebar-item-text sidebar-link">
@@ -718,13 +694,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./three-languages.html" class="sidebar-item-text sidebar-link">
@@ -763,7 +736,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -773,18 +746,19 @@ window.Quarto = {
   <li><a href="#the-machinery-a-worked-example" id="toc-the-machinery-a-worked-example" class="nav-link" data-scroll-target="#the-machinery-a-worked-example"><span class="header-section-number">7.4</span> The Machinery: A Worked Example</a></li>
   <li><a href="#the-decision-rule-alpha-critical-regions-and-four-steps" id="toc-the-decision-rule-alpha-critical-regions-and-four-steps" class="nav-link" data-scroll-target="#the-decision-rule-alpha-critical-regions-and-four-steps"><span class="header-section-number">7.5</span> The Decision Rule: <span class="math inline">\(\alpha\)</span>, Critical Regions, and Four Steps</a></li>
   <li><a href="#two-ways-to-be-wrong" id="toc-two-ways-to-be-wrong" class="nav-link" data-scroll-target="#two-ways-to-be-wrong"><span class="header-section-number">7.6</span> Two Ways to Be Wrong</a></li>
-  <li><a href="#now-the-uncomfortable-part" id="toc-now-the-uncomfortable-part" class="nav-link" data-scroll-target="#now-the-uncomfortable-part"><span class="header-section-number">7.7</span> Now the Uncomfortable Part</a></li>
-  <li><a href="#so-why-do-we-still-do-it" id="toc-so-why-do-we-still-do-it" class="nav-link" data-scroll-target="#so-why-do-we-still-do-it"><span class="header-section-number">7.8</span> So Why Do We Still Do It?</a></li>
-  <li><a href="#challenge" id="toc-challenge" class="nav-link" data-scroll-target="#challenge"><span class="header-section-number">7.9</span> Challenge</a></li>
-  <li><a href="#where-we-go-next" id="toc-where-we-go-next" class="nav-link" data-scroll-target="#where-we-go-next"><span class="header-section-number">7.10</span> Where We Go Next</a></li>
+  <li><a href="#the-same-question-asked-as-an-interval" id="toc-the-same-question-asked-as-an-interval" class="nav-link" data-scroll-target="#the-same-question-asked-as-an-interval"><span class="header-section-number">7.7</span> The Same Question, Asked as an Interval</a></li>
+  <li><a href="#now-the-uncomfortable-part" id="toc-now-the-uncomfortable-part" class="nav-link" data-scroll-target="#now-the-uncomfortable-part"><span class="header-section-number">7.8</span> Now the Uncomfortable Part</a></li>
+  <li><a href="#so-why-do-we-still-do-it" id="toc-so-why-do-we-still-do-it" class="nav-link" data-scroll-target="#so-why-do-we-still-do-it"><span class="header-section-number">7.9</span> So Why Do We Still Do It?</a></li>
+  <li><a href="#challenge" id="toc-challenge" class="nav-link" data-scroll-target="#challenge"><span class="header-section-number">7.10</span> Challenge</a></li>
+  <li><a href="#where-we-go-next" id="toc-where-we-go-next" class="nav-link" data-scroll-target="#where-we-go-next"><span class="header-section-number">7.11</span> Where We Go Next</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-zdistribution.html">Making Inferences with Data</a></li><li class="breadcrumb-item"><a href="./08-hypothesistesting.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Testing Hypotheses with Data</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-zdistribution.html">Making Inferences with Data</a></li><li class="breadcrumb-item"><a href="./08-hypothesistesting.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Testing Hypotheses with Data</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Testing Hypotheses with Data</span></h1>
 </div>
@@ -825,6 +799,7 @@ window.Quarto = {
 <li>Learn the mechanics of a significance test so you can compute and read one.</li>
 <li>Distinguish Type I from Type II error, and understand what <span class="math inline">\(\alpha\)</span> buys you.</li>
 <li>Appreciate why rejecting the null is weak evidence for your theory - and why we do it anyway.</li>
+<li>Build a confidence interval and use it to read off the result of any two-tailed test.</li>
 </ol>
 </section>
 <section id="first-why-we-test-anything-at-all" class="level2" data-number="7.2">
@@ -864,7 +839,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="" aria-current="page">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">SPSS</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Julia</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">SPSS</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Julia</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
@@ -1062,7 +1037,7 @@ GRAPH /HISTOGRAM = sample_mean.</code></pre>
        24.15990702, 24.58436042, 25.00881382, 25.43326721, 25.85772061,
        26.28217401, 26.70662741, 27.1310808 , 27.5555342 , 27.9799876 ,
        28.404441  ]), &lt;BarContainer object of 40 artists&gt;)
-&lt;matplotlib.lines.Line2D object at 0x7f3184cc80b0&gt;
+&lt;matplotlib.lines.Line2D object at 0x788eb1403c20&gt;
 Text(0.5, 1.0, 'Sampling distribution of the mean IF the null is true')
 Text(0.5, 0, 'sample mean')
 Text(0, 0.5, 'count')</code></pre>
@@ -1133,8 +1108,193 @@ Text(0, 0.5, 'count')</code></pre>
 </table>
 <p>A <strong>Type I error</strong> is a false alarm: we shout “effect!” when nothing is there. Its rate is exactly the <span class="math inline">\(\alpha\)</span> we chose - that is what <span class="math inline">\(\alpha = .05\)</span> <em>means</em>. A <strong>Type II error</strong> is a miss: we shrug “nothing here” when something really is. Three things push a test toward the correct-rejection cell: a <strong>bigger true difference</strong>, <strong>less variability</strong>, and a <strong>larger sample</strong>. That correct-rejection probability, <span class="math inline">\(1-\beta\)</span>, is called <strong>power</strong>, and it gets its own chapter (<a href="./09-statisticalpower.html">Statistical Power</a>).</p>
 </section>
-<section id="now-the-uncomfortable-part" class="level2" data-number="7.7">
-<h2 data-number="7.7" class="anchored" data-anchor-id="now-the-uncomfortable-part"><span class="header-section-number">7.7</span> Now the Uncomfortable Part</h2>
+<section id="the-same-question-asked-as-an-interval" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="the-same-question-asked-as-an-interval"><span class="header-section-number">7.7</span> The Same Question, Asked as an Interval</h2>
+<p>So far we have asked a yes-or-no question: is 22 far enough from 20 to doubt the null? There is a second way to use the very same numbers, and many researchers find it more useful. Instead of testing one value, we ask which population means are <em>plausible</em> given what we saw. The answer is a <strong>confidence interval</strong>.</p>
+<p>A 95% confidence interval for the mean is built from the two pieces you already have, the sample mean and its standard error:</p>
+<p><span class="math display">\[\bar{x} \pm 1.96 \times \frac{\sigma}{\sqrt{n}}\]</span></p>
+<p>The 1.96 is the same critical value we used for the two-tailed test. That is not a coincidence, and it is the heart of this section.</p>
+<p>Go back to our worked example. With <span class="math inline">\(\bar{x} = 22\)</span>, <span class="math inline">\(\sigma = 4\)</span>, and <span class="math inline">\(n = 4\)</span>, the standard error is <span class="math inline">\(4 / \sqrt{4} = 2\)</span>, so the interval is <span class="math inline">\(22 \pm 1.96 \times 2\)</span>, or roughly 18.1 to 25.9. The null value, 20, sits comfortably inside it.</p>
+<p><strong>An interval and a test give the same answer.</strong> A two-tailed test at <span class="math inline">\(\alpha = .05\)</span> rejects a null value exactly when that value falls <em>outside</em> the 95% interval, and fails to reject it exactly when the value falls <em>inside</em>. Our test of <span class="math inline">\(\mu = 20\)</span> gave <span class="math inline">\(z = (22 - 20) / 2 = 1.0\)</span>, well short of 1.96, so we failed to reject. The interval tells the same story: 20 is one of the plausible values. But the interval tells us more. It also says that 19, 24, and 25 are plausible, while 17 and 27 are not. One interval quietly runs every two-tailed test you might have wanted, all at once. That is why we lean toward reporting intervals: a test hands you a single verdict about a single value, while the interval shows you the whole range the data can live with.</p>
+<p><strong>More data makes the interval narrower, but slowly.</strong> Sample size enters through <span class="math inline">\(\sqrt{n}\)</span>, not <span class="math inline">\(n\)</span>. Suppose we repeat the study with four times as many people, <span class="math inline">\(n = 16\)</span>, and happen to get the same mean of 22. The standard error becomes <span class="math inline">\(4 / \sqrt{16} = 1\)</span>, half of what it was, and the interval shrinks to <span class="math inline">\(22 \pm 1.96\)</span>, or about 20.04 to 23.96. Quadrupling the sample cut the width in half, not to a quarter. This is one of the most common slips students make, and it matters in practice: if you want an interval half as wide, you need four times the data, and if you want it a third as wide, you need nine times the data.</p>
+<p>Now look at what happened to the null value. At <span class="math inline">\(n = 16\)</span>, the interval no longer contains 20, and sure enough the test agrees: <span class="math inline">\(z = (22 - 20) / 1 = 2.0\)</span>, past the 1.96 line, so we reject. Nothing about the effect changed. The sample mean is 22 in both studies. All that changed was how precisely we measured it. Keep that example in your pocket; it comes back in a big way when we discuss Meehl’s second point below, and again in <a href="./09-statisticalpower.html">Statistical Power</a>.</p>
+<p><a href="#fig-ci-width" class="quarto-xref">Figure&nbsp;<span>7.2</span></a> puts the two studies side by side.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">SPSS</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Julia</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same study run twice: same mean (22), same sigma (4), different n</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>ci_df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">n =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">16</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">xbar  =</span> <span class="dv">22</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sigma =</span> <span class="dv">4</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">se    =</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n),             <span class="co"># standard error shrinks with sqrt(n)</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> xbar <span class="sc">-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se,    <span class="co"># 95% interval: mean +/- 1.96 SE</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> xbar <span class="sc">+</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">study =</span> <span class="fu">fct_inorder</span>(<span class="fu">sprintf</span>(<span class="st">"n = %d"</span>, n))   <span class="co"># n = 4 at the bottom</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>ci_df <span class="sc">|&gt;</span> <span class="fu">select</span>(n, se, lower, upper) <span class="sc">|&gt;</span> <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">se</th>
+<th style="text-align: right;">lower</th>
+<th style="text-align: right;">upper</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">18.08</td>
+<td style="text-align: right;">25.92</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">20.04</td>
+<td style="text-align: right;">23.96</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Draw each interval, with the null value as a dashed line</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ci_df, <span class="fu">aes</span>(<span class="at">x =</span> xbar, <span class="at">y =</span> study)) <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># the null value we tested earlier in the chapter</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">20</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> lower, <span class="at">xmax =</span> upper), <span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">linewidth =</span> <span class="dv">1</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">orientation =</span> <span class="st">"y"</span>) <span class="sc">+</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">20</span>, <span class="at">y =</span> <span class="fl">2.4</span>, <span class="at">label =</span> <span class="st">"H[0]: mu == 20"</span>, <span class="at">parse =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>           <span class="at">colour =</span> <span class="st">"red"</span>, <span class="at">hjust =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"population mean"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_book</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ci-width" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ci-width-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08-hypothesistesting_files/figure-html/fig-ci-width-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ci-width-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: The same sample mean (22) from two studies, one with n = 4 and one with n = 16. Quadrupling the sample halves the width of the 95% interval. The red line is the null value, 20: the wide interval contains it, so the test fails to reject; the narrow one just clears it, by 0.04, so the test rejects.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<div class="cell">
+<pre class="pspp cell-code"><code>* The same study twice: same mean (22) and sigma (4), n = 4 then n = 16.
+* One row per point we want to draw: side = -1 is the lower end of the
+* 95% interval, 0 is the mean, +1 is the upper end.
+DATA LIST FREE /n xbar sigma side.
+BEGIN DATA
+4  22 4 -1
+4  22 4  0
+4  22 4  1
+16 22 4 -1
+16 22 4  0
+16 22 4  1
+END DATA.
+
+COMPUTE se = sigma / SQRT(n).
+COMPUTE value = xbar + side * IDF.NORMAL(0.975, 0, 1) * se.
+FORMATS n side (F3.0) se value (F8.2).
+VALUE LABELS side -1 'lower end' 0 'mean' 1 'upper end'.
+LIST VARIABLES=n side se value.
+
+* PSPP has no error-bar chart, so we plot the three points of each
+* interval against n: each study becomes a row of three dots, coloured
+* by which point it is.
+GRAPH /SCATTERPLOT(BIVAR) = value WITH n BY side.</code></pre>
+<div class="cell-output cell-output-stdout">
+<pre><code>      Data List
++--+----+----+-----+
+| n|side| se |value|
++--+----+----+-----+
+| 4|  -1|2.00|18.08|
+| 4|   0|2.00|22.00|
+| 4|   1|2.00|25.92|
+|16|  -1|1.00|20.04|
+|16|   0|1.00|22.00|
+|16|   1|1.00|23.96|
++--+----+----+-----+</code></pre>
+</div>
+<p><img src="_figs/08-hypothesistesting-unnamed-chunk-9-pspp-1.png" class="img-fluid"></p>
+</div>
+</div>
+<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DataFrames</span>, <span class="bu">Distributions</span>, <span class="bu">Plots</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The same study twice: same mean (22) and sigma (4), n = 4 then n = 16</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>ci <span class="op">=</span> <span class="fu">DataFrame</span>(n <span class="op">=</span> [<span class="fl">4</span>, <span class="fl">16</span>], xbar <span class="op">=</span> <span class="fl">22</span>, sigma <span class="op">=</span> <span class="fl">4</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>ci.se    <span class="op">=</span> ci.sigma <span class="op">./</span> <span class="fu">sqrt</span>.(ci.n)                  <span class="co"># SE shrinks with sqrt(n)</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>ci.lower <span class="op">=</span> ci.xbar <span class="op">.-</span> <span class="fu">quantile</span>(<span class="fu">Normal</span>(), <span class="fl">0.975</span>) <span class="op">.*</span> ci.se</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>ci.upper <span class="op">=</span> ci.xbar <span class="op">.+</span> <span class="fu">quantile</span>(<span class="fu">Normal</span>(), <span class="fl">0.975</span>) <span class="op">.*</span> ci.se</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="fu">transform</span>(ci, [<span class="op">:</span>se, <span class="op">:</span>lower, <span class="op">:</span>upper] <span class="op">.=&gt;</span> (x <span class="op">-&gt;</span> <span class="fu">round</span>.(x, digits <span class="op">=</span> <span class="fl">2</span>)), renamecols <span class="op">=</span> <span class="cn">false</span>))</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter</span>(ci.xbar, [<span class="st">"n = 4"</span>, <span class="st">"n = 16"</span>], xerror <span class="op">=</span> ci.upper <span class="op">.-</span> ci.xbar,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>        legend <span class="op">=</span> <span class="cn">false</span>, markersize <span class="op">=</span> <span class="fl">6</span>, color <span class="op">=</span> <span class="op">:</span>black,</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>        xlabel <span class="op">=</span> <span class="st">"population mean"</span>)</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="fu">vline!</span>([<span class="fl">20</span>], linestyle <span class="op">=</span> <span class="op">:</span>dash, color <span class="op">=</span> <span class="op">:</span>red)        <span class="co"># the null value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2×6 DataFrame
+ Row │ n      xbar   sigma  se       lower    upper
+     │ Int64  Int64  Int64  Float64  Float64  Float64
+─────┼────────────────────────────────────────────────
+   1 │     4     22      4      2.0    18.08    25.92
+   2 │    16     22      4      1.0    20.04    23.96</code></pre>
+</div>
+<p><img src="_figs/08-hypothesistesting-unnamed-chunk-10-julia.png" class="img-fluid"></p>
+</div>
+</div>
+<div id="tabset-3-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-4-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co"># The same study twice: same mean (22) and sigma (4), n = 4 then n = 16</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>ci <span class="op">=</span> pd.DataFrame({<span class="st">"n"</span>: [<span class="dv">4</span>, <span class="dv">16</span>], <span class="st">"xbar"</span>: <span class="dv">22</span>, <span class="st">"sigma"</span>: <span class="dv">4</span>})</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>ci[<span class="st">"se"</span>]    <span class="op">=</span> ci[<span class="st">"sigma"</span>] <span class="op">/</span> ci[<span class="st">"n"</span>] <span class="op">**</span> <span class="fl">0.5</span>          <span class="co"># SE shrinks with sqrt(n)</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>ci[<span class="st">"lower"</span>] <span class="op">=</span> ci[<span class="st">"xbar"</span>] <span class="op">-</span> norm.ppf(<span class="fl">0.975</span>) <span class="op">*</span> ci[<span class="st">"se"</span>]</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>ci[<span class="st">"upper"</span>] <span class="op">=</span> ci[<span class="st">"xbar"</span>] <span class="op">+</span> norm.ppf(<span class="fl">0.975</span>) <span class="op">*</span> ci[<span class="st">"se"</span>]</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ci.<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> [<span class="ss">f"n = </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> n <span class="kw">in</span> ci[<span class="st">"n"</span>]]</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>plt.errorbar(ci[<span class="st">"xbar"</span>], labels, xerr<span class="op">=</span>ci[<span class="st">"upper"</span>] <span class="op">-</span> ci[<span class="st">"xbar"</span>],</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>             fmt<span class="op">=</span><span class="st">"o"</span>, color<span class="op">=</span><span class="st">"black"</span>, capsize<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">20</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"red"</span>)        <span class="co"># the null value</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"population mean"</span>)</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    n  xbar  sigma   se  lower  upper
+0   4    22      4  2.0  18.08  25.92
+1  16    22      4  1.0  20.04  23.96
+&lt;ErrorbarContainer object of 3 artists&gt;
+&lt;matplotlib.lines.Line2D object at 0x76e47b1443e0&gt;
+Text(0.5, 0, 'population mean')</code></pre>
+</div>
+<p><img src="_figs/08-hypothesistesting-unnamed-chunk-11-python.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
+</div>
+<p>A word on interpretation, because this one trips up experienced researchers too. The “95%” describes the <em>method</em>, not any single interval. If you ran the study many times and built an interval each time, about 95% of those intervals would capture the true population mean. Any one interval either contains <span class="math inline">\(\mu\)</span> or it does not; we just do not know which. (PEM) I tell students to read a confidence interval as “the values my data are compatible with,” which keeps you honest without tying you in knots.</p>
+<p>When <span class="math inline">\(\sigma\)</span> is unknown and estimated from the sample, which is nearly always, the recipe is the same except that 1.96 is replaced by a critical value from the <span class="math inline">\(t\)</span> distribution. The link between the interval and the test does not change.</p>
+</section>
+<section id="now-the-uncomfortable-part" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="now-the-uncomfortable-part"><span class="header-section-number">7.8</span> Now the Uncomfortable Part</h2>
 <p>You could stop here, pass most stats exams, and go on to (mis)use significance tests for the rest of your career like everyone else. But we promised you the <em>why</em>, so buckle up. There are many detractors of null hypothesis significance testing (NHST), but none more insightful or knowledgeable than <strong>Paul Meehl</strong> <span class="citation" data-cites="Meehl1967">(<a href="#ref-Meehl1967" role="doc-biblioref">Meehl 1967</a>)</span>. His critique deserves your full attention.</p>
 <p><strong>1. The test answers the wrong question.</strong> What you <em>want</em> to know is the probability that your hypothesis is true given your data, <span class="math inline">\(P(H \mid D)\)</span>. What the p-value gives you is the probability of your data given the null, <span class="math inline">\(P(D \mid H_0)\)</span>. These are not the same thing, and one is not a stand-in for the other. Confusing <span class="math inline">\(P(D \mid H_0)\)</span> with <span class="math inline">\(P(H \mid D)\)</span> is one of the most common mistakes in applied statistics.</p>
 <p><strong>2. The null is almost certainly false before you collect a single datum.</strong> In the social sciences, two groups are essentially <em>never</em> exactly equal down to infinite decimal places. So <span class="math inline">\(P(H_0) \approx 0\)</span> from the start; the null is a straw man. With a big enough sample you can reject <em>any</em> nil null, which means a “significant” result can be a statement about your sample size rather than about the world.</p>
@@ -1156,8 +1316,8 @@ Text(0, 0.5, 'count')</code></pre>
 </div>
 <p><strong>4. Significant is not the same as important.</strong> A result can be statistically significant and utterly trivial, or non-significant and enormously important. An effect “may be significantly different from the null but that effect may still be very small” - you just had a big sample or a tiny standard error. This is why we report <strong>effect sizes</strong> (like Cohen’s <span class="math inline">\(d\)</span>) alongside p-values. As McKnight is fond of noting, a correlation below .5 can flag a hugely important effect, while a correlation above .9 can be a trivial finding. The p-value alone cannot tell the difference; only you and your judgment can.</p>
 </section>
-<section id="so-why-do-we-still-do-it" class="level2" data-number="7.8">
-<h2 data-number="7.8" class="anchored" data-anchor-id="so-why-do-we-still-do-it"><span class="header-section-number">7.8</span> So Why Do We Still Do It?</h2>
+<section id="so-why-do-we-still-do-it" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="so-why-do-we-still-do-it"><span class="header-section-number">7.9</span> So Why Do We Still Do It?</h2>
 <p>Fair question. Because, as Sir Ronald Fisher himself insisted (and as we noted back in the <a href="./intro.html">introduction</a>), a significant test is best read as a <strong>reason for optimism</strong>, a hint that something here is worth a closer look, and <em>nothing more</em>. It is a screening tool, not a verdict.</p>
 <p>And pragmatically: since NHST tends to be the <strong>gate-keeper of social-science findings</strong>, you might find some comfort in knowing how the tests are computed, even as you hold them at arm’s length. You have to speak the language to change the conversation. So learn it well, then use it wisely: report your effect sizes, quantify your uncertainty honestly, and never confuse a small p-value with the truth of your theory.</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -1170,12 +1330,12 @@ Text(0, 0.5, 'count')</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Notice that this whole chapter answered a <strong>testing</strong> question (“is it different from the null?”) and never really an <strong>estimation</strong> one (“what <em>is</em> the effect, and how sure am I?”). Those are different questions, and modern practice increasingly leads with estimation. You are not stuck with the normal-curve <span class="math inline">\(p\)</span>-value, either: a <strong>permutation test</strong> gets you a <span class="math inline">\(p\)</span>-value with no distributional assumption, a <strong>bootstrap</strong> interval tests by simply excluding the null, and a <strong>Bayesian</strong> analysis reports the posterior probability of your hypothesis directly (via a credible interval or a ROPE). We build all three - and draw the estimation-vs-testing line sharply - in <a href="./20-beyond.html">Beyond the Normal Curve</a>.</p>
+<p>Most of this chapter answered a <strong>testing</strong> question (“is it different from the null?”). The confidence interval section answered an <strong>estimation</strong> one (“what <em>is</em> the effect, and how sure am I?”), and showed that the two are tied together. Modern practice increasingly leads with estimation. You are not stuck with the normal-curve <span class="math inline">\(p\)</span>-value, either: a <strong>permutation test</strong> gets you a <span class="math inline">\(p\)</span>-value with no distributional assumption, a <strong>bootstrap</strong> interval tests by simply excluding the null, and a <strong>Bayesian</strong> analysis reports the posterior probability of your hypothesis directly (via a credible interval or a ROPE). We build all three - and draw the estimation-vs-testing line sharply - in <a href="./20-beyond.html">Beyond the Normal Curve</a>.</p>
 </div>
 </div>
 </section>
-<section id="challenge" class="level2" data-number="7.9">
-<h2 data-number="7.9" class="anchored" data-anchor-id="challenge"><span class="header-section-number">7.9</span> Challenge</h2>
+<section id="challenge" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="challenge"><span class="header-section-number">7.10</span> Challenge</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1188,17 +1348,18 @@ Text(0, 0.5, 'count')</code></pre>
 <div class="callout-body-container callout-body">
 <p>A commuter claims her average drive is 24.3 minutes. You suspect it is longer. Over <span class="math inline">\(n = 9\)</span> independent days you record a mean of <span class="math inline">\(\bar{x} = 27\)</span> minutes; assume the population standard deviation is <span class="math inline">\(\sigma = 6\)</span> minutes.</p>
 <ol type="1">
-<li>State <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> in words and as parameter statements. Is this one-tailed or two-tailed?</li>
-<li>Compute the standard error of the mean, the <span class="math inline">\(z\)</span> statistic, and the p-value (do it in R with <code>pnorm()</code>).</li>
-<li>At <span class="math inline">\(\alpha = .05\)</span>, what do you decide - and state the decision using the correct language (reject / fail to reject).</li>
-<li>Now the hard part: write one sentence explaining what your p-value <strong>does</strong> mean, and one sentence explaining what a naive reader would <strong>wrongly</strong> think it means.</li>
+<li><p>State <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> in words and as parameter statements. Is this one-tailed or two-tailed?</p></li>
+<li><p>Compute the standard error of the mean, the <span class="math inline">\(z\)</span> statistic, and the p-value (do it in R with <code>pnorm()</code>).</p></li>
+<li><p>At <span class="math inline">\(\alpha = .05\)</span>, what do you decide - and state the decision using the correct language (reject / fail to reject).</p></li>
+<li><p>Now the hard part: write one sentence explaining what your p-value <strong>does</strong> mean, and one sentence explaining what a naive reader would <strong>wrongly</strong> think it means.</p></li>
+<li><p>A researcher reports a 95% confidence interval of [48.2, 55.6]. Without computing anything, would a two-tailed test at <span class="math inline">\(\alpha = .05\)</span> reject <span class="math inline">\(H_0: \mu = 50\)</span>? Would it reject <span class="math inline">\(H_0: \mu = 45\)</span>? Explain in one sentence each.</p></li>
 </ol>
-<p>If you can do step 4 cleanly, you understand hypothesis testing better than many working researchers.</p>
+<p>If you can do steps 4 and 5 cleanly, you understand hypothesis testing better than many working researchers.</p>
 </div>
 </div>
 </section>
-<section id="where-we-go-next" class="level2" data-number="7.10">
-<h2 data-number="7.10" class="anchored" data-anchor-id="where-we-go-next"><span class="header-section-number">7.10</span> Where We Go Next</h2>
+<section id="where-we-go-next" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="where-we-go-next"><span class="header-section-number">7.11</span> Where We Go Next</h2>
 <p>We deliberately set aside one cell of the error table - the correct-rejection probability, <span class="math inline">\(1-\beta\)</span>, or <strong>power</strong>. Power is where you take back some control: it is the part of testing you can plan for <em>before</em> you collect a single observation. That is the subject of the next chapter, <a href="./09-statisticalpower.html">Statistical Power</a>.</p>
 
 
@@ -1230,15 +1391,50 @@ Meehl, P. E. 1967. <span>“Theory-Testing in Psychology and Physics: A Methodol
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1317,7 +1513,8 @@ Meehl, P. E. 1967. <span>“Theory-Testing in Psychology and Physics: A Methodol
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1326,8 +1523,69 @@ Meehl, P. E. 1967. <span>“Theory-Testing in Psychology and Physics: A Methodol
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1341,6 +1599,7 @@ Meehl, P. E. 1967. <span>“Theory-Testing in Psychology and Physics: A Methodol
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1503,44 +1762,54 @@ Meehl, P. E. 1967. <span>“Theory-Testing in Psychology and Physics: A Methodol
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1639,7 +1908,10 @@ Meehl, P. E. 1967. <span>“Theory-Testing in Psychology and Physics: A Methodol
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./07-covariance.html" class="pagination-link" aria-label="Covariance and Association">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Covariance and Association</span></span>
