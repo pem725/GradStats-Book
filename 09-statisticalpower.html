@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-9c3a1e1c6575ec7941e65798f543bd82.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-3bb05aa0c057fc06927df7ad034ef472.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-600a26e13005c6ea5bf69abbf74faa5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-214803b14277dd0a71090215d3fdfee3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-600a26e13005c6ea5bf69abbf74faa5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -941,12 +941,13 @@ POWER MEANS INDEPENDENT
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ccdf</span>(<span class="fu">NoncentralT</span>(df, ncp), crit) <span class="op">+</span> <span class="fu">cdf</span>(<span class="fu">NoncentralT</span>(df, ncp), <span class="op">-</span>crit)</span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>[<span class="fu">power_t</span>(<span class="fl">30</span>, <span class="fl">0.5</span>, a) for a <span class="kw">in</span> (<span class="fl">0.01</span>, <span class="fl">0.05</span>, <span class="fl">0.10</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>powers <span class="op">=</span> [<span class="fu">power_t</span>(<span class="fl">30</span>, <span class="fl">0.5</span>, a) for a <span class="kw">in</span> (<span class="fl">0.01</span>, <span class="fl">0.05</span>, <span class="fl">0.10</span>)]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>.(powers; digits <span class="op">=</span> <span class="fl">2</span>)          <span class="co"># two decimals, as in the R tab</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>3-element Vector{Float64}:
- 0.2437197239735024
- 0.47789652076020883
- 0.6062113971775541</code></pre>
+ 0.24
+ 0.48
+ 0.61</code></pre>
 </div>
 </div>
 </div>
@@ -956,9 +957,10 @@ POWER MEANS INDEPENDENT
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Hold the effect (d = 0.5) and n = 30 per group; vary alpha</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> TTestIndPower()</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>[analysis.power(effect_size<span class="op">=</span><span class="fl">0.5</span>, nobs1<span class="op">=</span><span class="dv">30</span>, alpha<span class="op">=</span>a) <span class="cf">for</span> a <span class="kw">in</span> (<span class="fl">0.01</span>, <span class="fl">0.05</span>, <span class="fl">0.10</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>powers <span class="op">=</span> [analysis.power(effect_size<span class="op">=</span><span class="fl">0.5</span>, nobs1<span class="op">=</span><span class="dv">30</span>, alpha<span class="op">=</span>a) <span class="cf">for</span> a <span class="kw">in</span> (<span class="fl">0.01</span>, <span class="fl">0.05</span>, <span class="fl">0.10</span>)]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>[<span class="bu">round</span>(<span class="bu">float</span>(p), <span class="dv">2</span>) <span class="cf">for</span> p <span class="kw">in</span> powers]   <span class="co"># two decimals, as in the R tab</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[np.float64(0.24371972397289726), np.float64(0.4778965207601643), np.float64(0.6062113971775176)]</code></pre>
+<pre><code>[0.24, 0.48, 0.61]</code></pre>
 </div>
 </div>
 </div>
@@ -1029,12 +1031,13 @@ POWER MEANS INDEPENDENT
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Hold effect (d = 0.5) and alpha (.05); vary n per group</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>[<span class="fu">power_t</span>(n, <span class="fl">0.5</span>, <span class="fl">0.05</span>) for n <span class="kw">in</span> (<span class="fl">20</span>, <span class="fl">50</span>, <span class="fl">100</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>powers <span class="op">=</span> [<span class="fu">power_t</span>(n, <span class="fl">0.5</span>, <span class="fl">0.05</span>) for n <span class="kw">in</span> (<span class="fl">20</span>, <span class="fl">50</span>, <span class="fl">100</span>)]</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>.(powers; digits <span class="op">=</span> <span class="fl">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>3-element Vector{Float64}:
- 0.3379390289250903
- 0.6968934055335289
- 0.9404272037725342</code></pre>
+ 0.34
+ 0.7
+ 0.94</code></pre>
 </div>
 </div>
 </div>
@@ -1044,9 +1047,10 @@ POWER MEANS INDEPENDENT
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> TTestIndPower()</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Hold effect (d = 0.5) and alpha (.05); vary n per group</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>[analysis.power(effect_size<span class="op">=</span><span class="fl">0.5</span>, nobs1<span class="op">=</span>n, alpha<span class="op">=</span><span class="fl">0.05</span>) <span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>powers <span class="op">=</span> [analysis.power(effect_size<span class="op">=</span><span class="fl">0.5</span>, nobs1<span class="op">=</span>n, alpha<span class="op">=</span><span class="fl">0.05</span>) <span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>)]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>[<span class="bu">round</span>(<span class="bu">float</span>(p), <span class="dv">2</span>) <span class="cf">for</span> p <span class="kw">in</span> powers]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[np.float64(0.3379390289250411), np.float64(0.6968934055333837), np.float64(0.9404272037724145)]</code></pre>
+<pre><code>[0.34, 0.7, 0.94]</code></pre>
 </div>
 </div>
 </div>
@@ -1112,9 +1116,10 @@ POWER MEANS INDEPENDENT
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Roots</span></span>
 <span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Solve for the n that delivers 80% power at d = 0.5, alpha = .05</span></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">find_zero</span>(n <span class="op">-&gt;</span> <span class="fu">power_t</span>(n, <span class="fl">0.5</span>, <span class="fl">0.05</span>) <span class="op">-</span> <span class="fl">0.80</span>, (<span class="fl">5.0</span>, <span class="fl">500.0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>n_needed <span class="op">=</span> <span class="fu">find_zero</span>(n <span class="op">-&gt;</span> <span class="fu">power_t</span>(n, <span class="fl">0.5</span>, <span class="fl">0.05</span>) <span class="op">-</span> <span class="fl">0.80</span>, (<span class="fl">5.0</span>, <span class="fl">500.0</span>))</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(n_needed; digits <span class="op">=</span> <span class="fl">2</span>)          <span class="co"># per group; round up to 64 people</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>63.765610190939206</code></pre>
+<pre><code>63.77</code></pre>
 </div>
 </div>
 </div>
@@ -1124,9 +1129,10 @@ POWER MEANS INDEPENDENT
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> TTestIndPower()</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Leave nobs1 out and let statsmodels solve for it</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>analysis.solve_power(effect_size<span class="op">=</span><span class="fl">0.5</span>, alpha<span class="op">=</span><span class="fl">0.05</span>, power<span class="op">=</span><span class="fl">0.80</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>n_needed <span class="op">=</span> analysis.solve_power(effect_size<span class="op">=</span><span class="fl">0.5</span>, alpha<span class="op">=</span><span class="fl">0.05</span>, power<span class="op">=</span><span class="fl">0.80</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(<span class="bu">float</span>(n_needed), <span class="dv">2</span>)   <span class="co"># per group; round up to 64 people</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>63.76561058891169</code></pre>
+<pre><code>63.77</code></pre>
 </div>
 </div>
 </div>
@@ -1225,17 +1231,16 @@ DESCRIPTIVES VARIABLES = hit /STATISTICS = MEAN.</code></pre>
 <div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span>, <span class="bu">Distributions</span>, <span class="bu">HypothesisTests</span>, <span class="bu">Statistics</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">1988</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> <span class="fu">Xoshiro</span>(<span class="fl">1988</span>)                  <span class="co"># a seeded generator of our own, like Python's</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>effect, n <span class="op">=</span> <span class="fl">0.5</span>, <span class="fl">64</span></span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>hits <span class="op">=</span> [<span class="fu">pvalue</span>(<span class="fu">UnequalVarianceTTest</span>(<span class="fu">rand</span>(<span class="fu">Normal</span>(<span class="fl">0</span>, <span class="fl">1</span>), n),</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>                                    <span class="fu">rand</span>(<span class="fu">Normal</span>(effect, <span class="fl">1</span>), n))) <span class="op">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>hits <span class="op">=</span> [<span class="fu">pvalue</span>(<span class="fu">UnequalVarianceTTest</span>(<span class="fu">rand</span>(rng, <span class="fu">Normal</span>(<span class="fl">0</span>, <span class="fl">1</span>), n),</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>                                    <span class="fu">rand</span>(rng, <span class="fu">Normal</span>(effect, <span class="fl">1</span>), n))) <span class="op">&lt;</span> <span class="fl">0.05</span></span>
 <span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>        for _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2000</span>]</span>
 <span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(hits)      <span class="co"># simulated power ~ 0.80</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">mean</span>(hits); digits <span class="op">=</span> <span class="fl">2</span>)        <span class="co"># simulated power ~ 0.80</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>TaskLocalRNG()
-0.8085</code></pre>
+<pre><code>0.81</code></pre>
 </div>
 </div>
 </div>
@@ -1251,9 +1256,9 @@ DESCRIPTIVES VARIABLES = hit /STATISTICS = MEAN.</code></pre>
 <span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>                        rng.normal(effect, <span class="dv">1</span>, n)).pvalue <span class="op">&lt;</span> <span class="fl">0.05</span></span>
 <span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2000</span>)]</span>
 <span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>np.mean(hits)   <span class="co"># simulated power ~ 0.80</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(<span class="bu">float</span>(np.mean(hits)), <span class="dv">2</span>)   <span class="co"># simulated power ~ 0.80</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>np.float64(0.807)</code></pre>
+<pre><code>0.81</code></pre>
 </div>
 </div>
 </div>
