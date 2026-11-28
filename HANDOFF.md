@@ -94,6 +94,7 @@ all IBM-only commands, all now falling back cleanly rather than publishing.
 ## Log
 
 <!-- newest first; sync/handoff.py writes here -->
+- **RELEASE** `2026-11-28 04:39:28` claude — Pushed ch08 CI section + CLAUDE.md figure rule. CI render triggered; verify live page once deploy finishes. [at 643d2fa]
 - **CLAIM** `2026-11-28 04:39:25` claude — Pushing the ch08 confidence-interval section [at 1a8e120 (uncommitted changes present)]
 - **RELEASE** `2026-11-09 09:43:07` claude — CI section in ch08 with 4-language figure (R/SPSS-via-PSPP scatter/Julia/Python), single-chapter render exit 0, 0 fallbacks, fig xref resolves. CLAUDE.md tab rule changed: new figures get all 4 tabs. NOT committed, NOT pushed. [at 1a8e120 (uncommitted changes present)]
 - **CLAIM** `2026-11-09 09:39:51` claude — Adding the CI section to ch08 with a four-language figure (R/SPSS/Julia/Python); single-chapter render only [at 1a8e120 (uncommitted changes present)]
