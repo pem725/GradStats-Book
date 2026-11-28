@@ -70,8 +70,10 @@ Published defects are therefore live classroom material, not cosmetic.
 3. **Pat's voice and structure review.**
 4. `.sav` files are in Jeff's Drive folder but **not** in the published zips, because
    no one has confirmed IBM SPSS opens a PSPP-written system file.
-5. `09-statisticalpower.html` is **4.5 MB**, roughly 30× a comparable page. Students
-   read these on phones.
+5. ~~`09-statisticalpower.html` was **4.5 MB**~~ — closed 2026-11-28. It was one SPSS tab printing
+   2,000 T-TEST tables of NaN: PSPP's nested INPUT PROGRAM loop zeroed `rep` after each
+   END CASE and every case landed in group 2. Now one flat loop + `$CASENUM`, Welch t by
+   hand via AGGREGATE (matches T-TEST exactly), one DESCRIPTIVES line. Page is 104 KB.
 
 ### The habit worth keeping
 
@@ -94,6 +96,8 @@ all IBM-only commands, all now falling back cleanly rather than publishing.
 ## Log
 
 <!-- newest first; sync/handoff.py writes here -->
+- **RELEASE** `2026-11-28 05:53:20` claude — ch09 SPSS power sim fixed: was 4.3MB of NaN T-TEST tables (PSPP nested-loop bug), now one-line Welch-by-hand power .78 (seeds 1-5 give .80-.81; hand t == T-TEST). Page 4.47MB -> 104KB, single-chapter render exit 0, 0 BOOK-STATIC. Pushed. [at 4ef45bf (uncommitted changes present)]
+- **CLAIM** `2026-11-28 05:52:40` claude — Fixing ch09 SPSS power-simulation tab (4.3MB of broken T-TEST tables) [at 4ef45bf]
 - **RELEASE** `2026-11-28 04:39:28` claude — Pushed ch08 CI section + CLAUDE.md figure rule. CI render triggered; verify live page once deploy finishes. [at 643d2fa]
 - **CLAIM** `2026-11-28 04:39:25` claude — Pushing the ch08 confidence-interval section [at 1a8e120 (uncommitted changes present)]
 - **RELEASE** `2026-11-09 09:43:07` claude — CI section in ch08 with 4-language figure (R/SPSS-via-PSPP scatter/Julia/Python), single-chapter render exit 0, 0 fallbacks, fig xref resolves. CLAUDE.md tab rule changed: new figures get all 4 tabs. NOT committed, NOT pushed. [at 1a8e120 (uncommitted changes present)]

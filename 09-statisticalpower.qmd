@@ -237,31 +237,44 @@ tibble(simulated_power = mean(hits)) |> round2()   # ~ 0.80
 ```
 ### SPSS
 ```{pspp}
-* The simulation approach DOES work in base SPSS, because it needs only
-* data generation and a t test - no power module required. Generate two
-* groups with a real difference, test, repeat, and count the hits.
+* Simulated power for a two-group t test, d = 0.5, n = 64 per group.
+* The simulation needs only data generation and arithmetic, so it runs in
+* base SPSS with no power module: generate, test, repeat, count the hits.
+SET SEED = 1988.
+
+* 2000 replications x 128 cases (64 per group) = 256,000 rows.
 INPUT PROGRAM.
-LOOP #rep = 1 TO 2000.
-  LOOP #i = 1 TO 64.
-    COMPUTE rep = #rep.
-    COMPUTE grp = 1.
-    COMPUTE y = RV.NORMAL(0, 1).
-    END CASE.
-    COMPUTE grp = 2.
-    COMPUTE y = RV.NORMAL(0.5, 1).
-    END CASE.
-  END LOOP.
+LOOP #case = 1 TO 256000.
+  END CASE.
 END LOOP.
 END FILE.
 END INPUT PROGRAM.
+
+* Label each row from its position: which replication, which group.
+COMPUTE rep = TRUNC(($CASENUM - 1) / 128) + 1.
+COMPUTE grp = 1 + (MOD($CASENUM - 1, 128) >= 64).
+COMPUTE y   = RV.NORMAL(0.5 * (grp - 1), 1).     /* group 2 carries the effect .
 EXECUTE.
 
-* Run the t test within each replication, then the fraction with p < .05
-* is the simulated power.
-SORT CASES BY rep.
-SPLIT FILE BY rep.
-T-TEST GROUPS=grp(1 2) /VARIABLES=y.
-SPLIT FILE OFF.
+* One row per replication and group: mean, SD and n.
+AGGREGATE OUTFILE = * /BREAK = rep grp
+  /m = MEAN(y) /s = SD(y) /k = N.
+
+* A Welch t test by hand, the same test R's t.test() runs. Running T-TEST
+* 2000 times would print 2000 tables; the arithmetic gives one answer.
+COMPUTE signed_m = m * (2 * grp - 3).            /* -mean1, then +mean2 .
+COMPUTE v = s**2 / k.                            /* squared standard error .
+COMPUTE w = v**2 / (k - 1).                      /* for Welch's df .
+AGGREGATE OUTFILE = * /BREAK = rep
+  /diff = SUM(signed_m) /se2 = SUM(v) /sumw = SUM(w).
+
+COMPUTE t   = diff / SQRT(se2).
+COMPUTE df  = se2**2 / sumw.
+COMPUTE p   = 2 * (1 - CDF.T(ABS(t), df)).
+COMPUTE hit = (p < .05).
+
+* The mean of hit is the fraction of tests that found the effect: the power.
+DESCRIPTIVES VARIABLES = hit /STATISTICS = MEAN.
 ```
 ### Julia
 ```{julia}
