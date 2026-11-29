@@ -156,9 +156,22 @@ jobs:
             cat("python usable:", py, "|", attr(py,"why"), "\n")
             if (!jl || !py) quit(status = 1)'
 
-      - name: Render and publish to GitHub Pages
+      # Render, check, then publish - three steps, not one, so the check can
+      # stop a bad build before readers see it. A failed check leaves the live
+      # site on its last good version.
+      - name: Render the book
+        uses: quarto-dev/quarto-actions/render@v2
+
+      # In September 2026 chapter 9 published 2,000 t-test tables of NaN
+      # (4.3 MB) because PSPP ran without error and nothing looked at the page.
+      # This looks at the pages: fail on any over 1 MB or full of NaN/Infinity.
+      - name: Check the rendered pages
+        run: python3 review/check_pages.py _book
+
+      - name: Publish to GitHub Pages
         uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages
+          render: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

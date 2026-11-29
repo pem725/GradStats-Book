@@ -96,6 +96,8 @@ all IBM-only commands, all now falling back cleanly rather than publishing.
 ## Log
 
 <!-- newest first; sync/handoff.py writes here -->
+- **RELEASE** `2026-11-29 16:13:04` claude — CI now render -> review/check_pages.py -> publish(render:false). Gate fails on page >1MB or >25 NaN/Inf in output. Tested: live site passes (6 warnings), Sept ch09 fails both rules. Watching first run. [at 40934ad (uncommitted changes present)]
+- **CLAIM** `2026-11-29 16:12:53` claude — Adding review/check_pages.py as a gate between render and publish in CI [at 40934ad (uncommitted changes present)]
 - **RELEASE** `2026-11-29 14:06:25` claude — Cloudflare Web Analytics beacon added via _analytics.html + include-in-header; verified in ch02 render. Dashboard: Cloudflare > Web analytics > pem725.github.io. Pushed. [at 55dbc32 (uncommitted changes present)]
 - **CLAIM** `2026-11-29 14:05:48` claude — Adding Cloudflare Web Analytics beacon (_analytics.html + include-in-header) [at 55dbc32]
 - **RELEASE** `2026-11-28 07:38:44` claude — ch09 Julia/Python outputs rounded to 2dp (power tables, n=63.77, sim .81/.81); Julia sim uses rng = Xoshiro(1988) so no TaskLocalRNG echo. Single-chapter render exit 0, 0 long floats. Pushed. [at 208f1dc (uncommitted changes present)]
