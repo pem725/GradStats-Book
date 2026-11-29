@@ -96,6 +96,8 @@ all IBM-only commands, all now falling back cleanly rather than publishing.
 ## Log
 
 <!-- newest first; sync/handoff.py writes here -->
+- **RELEASE** `2026-11-29 14:06:25` claude — Cloudflare Web Analytics beacon added via _analytics.html + include-in-header; verified in ch02 render. Dashboard: Cloudflare > Web analytics > pem725.github.io. Pushed. [at 55dbc32 (uncommitted changes present)]
+- **CLAIM** `2026-11-29 14:05:48` claude — Adding Cloudflare Web Analytics beacon (_analytics.html + include-in-header) [at 55dbc32]
 - **RELEASE** `2026-11-28 07:38:44` claude — ch09 Julia/Python outputs rounded to 2dp (power tables, n=63.77, sim .81/.81); Julia sim uses rng = Xoshiro(1988) so no TaskLocalRNG echo. Single-chapter render exit 0, 0 long floats. Pushed. [at 208f1dc (uncommitted changes present)]
 - **CLAIM** `2026-11-28 07:37:39` claude — ch09 Julia/Python: round outputs to 2dp, drop TaskLocalRNG echo [at 208f1dc]
 - **RELEASE** `2026-11-28 05:53:20` claude — ch09 SPSS power sim fixed: was 4.3MB of NaN T-TEST tables (PSPP nested-loop bug), now one-line Welch-by-hand power .78 (seeds 1-5 give .80-.81; hand t == T-TEST). Page 4.47MB -> 104KB, single-chapter render exit 0, 0 BOOK-STATIC. Pushed. [at 4ef45bf (uncommitted changes present)]
