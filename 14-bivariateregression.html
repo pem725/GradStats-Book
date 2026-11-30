@@ -105,9 +105,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-9c3a1e1c6575ec7941e65798f543bd82.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-600a26e13005c6ea5bf69abbf74faa5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-214803b14277dd0a71090215d3fdfee3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-600a26e13005c6ea5bf69abbf74faa5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-3bb05aa0c057fc06927df7ad034ef472.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1019,39 +1019,28 @@ x              0.7    0.690411  1.01    0.3853   -1.49719    2.89719
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/sim/ch14-toy.csv"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>m1 <span class="op">=</span> smf.ols(<span class="st">"y ~ x"</span>, data<span class="op">=</span>df).fit()</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>m1.summary()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># summary() always runs a normality test that needs 8+ cases; with our 5 it</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># warns. slim=True doesn't print that test, so the warning is just noise.</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>, message<span class="op">=</span><span class="st">"omni_normtest"</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>m1 <span class="op">=</span> smf.ols(<span class="st">"y ~ x"</span>, data<span class="op">=</span>df).fit()</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m1.summary(slim<span class="op">=</span><span class="va">True</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>/home/runner/work/GradStats-Book/GradStats-Book/.venv/lib/python3.12/site-packages/statsmodels/stats/stattools.py:74: ValueWarning: omni_normtest is not valid with less than 8 observations; 5 samples were given.
-  warn("omni_normtest is not valid with less than 8 observations; %i "
-&lt;class 'statsmodels.iolib.summary.Summary'&gt;
-"""
-                            OLS Regression Results                            
+<pre><code>                            OLS Regression Results                            
 ==============================================================================
 Dep. Variable:                      y   R-squared:                       0.255
 Model:                            OLS   Adj. R-squared:                  0.007
-Method:                 Least Squares   F-statistic:                     1.028
-Date:                Sun, 29 Nov 2026   Prob (F-statistic):              0.385
-Time:                        21:24:24   Log-Likelihood:                -9.7217
-No. Observations:                   5   AIC:                             23.44
-Df Residuals:                       3   BIC:                             22.66
-Df Model:                           1                                         
-Covariance Type:            nonrobust                                         
+No. Observations:                   5   F-statistic:                     1.028
+Covariance Type:            nonrobust   Prob (F-statistic):              0.385
 ==============================================================================
                  coef    std err          t      P&gt;|t|      [0.025      0.975]
 ------------------------------------------------------------------------------
 Intercept      5.3000      2.290      2.315      0.104      -1.987      12.587
 x              0.7000      0.690      1.014      0.385      -1.497       2.897
 ==============================================================================
-Omnibus:                          nan   Durbin-Watson:                   1.843
-Prob(Omnibus):                    nan   Jarque-Bera (JB):                0.535
-Skew:                           0.411   Prob(JB):                        0.765
-Kurtosis:                       1.624   Cond. No.                         8.37
-==============================================================================
 
 Notes:
-[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
-"""</code></pre>
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.</code></pre>
 </div>
 </div>
 </div>
@@ -1497,43 +1486,32 @@ x - 1        0.505181    0.498261  1.01    0.3853   -1.08051    2.09087
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/sim/ch14-toy.csv"</span>)</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> z(v):</span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (v <span class="op">-</span> v.mean()) <span class="op">/</span> v.std()</span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>d2 <span class="op">=</span> df.assign(zy<span class="op">=</span>z(df.y), zx<span class="op">=</span>z(df.x))</span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>smf.ols(<span class="st">"zy ~ zx - 1"</span>, data<span class="op">=</span>d2).fit().summary()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="co"># summary() always runs a normality test that needs 8+ cases; with our 5 it</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co"># warns. slim=True doesn't print that test, so the warning is just noise.</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>, message<span class="op">=</span><span class="st">"omni_normtest"</span>)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> z(v):</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (v <span class="op">-</span> v.mean()) <span class="op">/</span> v.std()</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>d2 <span class="op">=</span> df.assign(zy<span class="op">=</span>z(df.y), zx<span class="op">=</span>z(df.x))</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(smf.ols(<span class="st">"zy ~ zx - 1"</span>, data<span class="op">=</span>d2).fit().summary(slim<span class="op">=</span><span class="va">True</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>/home/runner/work/GradStats-Book/GradStats-Book/.venv/lib/python3.12/site-packages/statsmodels/stats/stattools.py:74: ValueWarning: omni_normtest is not valid with less than 8 observations; 5 samples were given.
-  warn("omni_normtest is not valid with less than 8 observations; %i "
-&lt;class 'statsmodels.iolib.summary.Summary'&gt;
-"""
-                                 OLS Regression Results                                
-=======================================================================================
-Dep. Variable:                     zy   R-squared (uncentered):                   0.255
-Model:                            OLS   Adj. R-squared (uncentered):              0.069
-Method:                 Least Squares   F-statistic:                              1.371
-Date:                Sun, 29 Nov 2026   Prob (F-statistic):                       0.307
-Time:                        21:24:37   Log-Likelihood:                         -5.8002
-No. Observations:                   5   AIC:                                      13.60
-Df Residuals:                       4   BIC:                                      13.21
-Df Model:                           1                                                  
-Covariance Type:            nonrobust                                                  
+<pre><code>                   OLS Regression Results                  
+===========================================================
+Dep. Variable:                     zy   F-statistic:       
+Model:                            OLS   Prob (F-statistic):
+No. Observations:                   5                      
+Covariance Type:            nonrobust                      
 ==============================================================================
                  coef    std err          t      P&gt;|t|      [0.025      0.975]
 ------------------------------------------------------------------------------
 zx             0.5052      0.432      1.171      0.307      -0.693       1.703
 ==============================================================================
-Omnibus:                          nan   Durbin-Watson:                   1.843
-Prob(Omnibus):                    nan   Jarque-Bera (JB):                0.535
-Skew:                           0.411   Prob(JB):                        0.765
-Kurtosis:                       1.624   Cond. No.                         1.00
-==============================================================================
 
 Notes:
 [1] R² is computed without centering (uncentered) since the model does not contain a constant.
-[2] Standard Errors assume that the covariance matrix of the errors is correctly specified.
-"""</code></pre>
+[2] Standard Errors assume that the covariance matrix of the errors is correctly specified.</code></pre>
 </div>
 </div>
 </div>
@@ -1727,36 +1705,23 @@ HSGPA        0.565491   0.0878337  6.44    &lt;1e-08   0.391187   0.739794
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>gpa <span class="op">=</span> pd.read_csv(<span class="st">"data/gpa.csv"</span>)</span>
 <span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>m3 <span class="op">=</span> smf.ols(<span class="st">"CollegeGPA ~ HSGPA"</span>, data<span class="op">=</span>gpa).fit()</span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>m3.summary()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m3.summary(slim<span class="op">=</span><span class="va">True</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>&lt;class 'statsmodels.iolib.summary.Summary'&gt;
-"""
-                            OLS Regression Results                            
+<pre><code>                            OLS Regression Results                            
 ==============================================================================
 Dep. Variable:             CollegeGPA   R-squared:                       0.297
 Model:                            OLS   Adj. R-squared:                  0.290
-Method:                 Least Squares   F-statistic:                     41.45
-Date:                Sun, 29 Nov 2026   Prob (F-statistic):           4.49e-09
-Time:                        21:24:50   Log-Likelihood:                -94.883
-No. Observations:                 100   AIC:                             193.8
-Df Residuals:                      98   BIC:                             199.0
-Df Model:                           1                                         
-Covariance Type:            nonrobust                                         
+No. Observations:                 100   F-statistic:                     41.45
+Covariance Type:            nonrobust   Prob (F-statistic):           4.49e-09
 ==============================================================================
                  coef    std err          t      P&gt;|t|      [0.025      0.975]
 ------------------------------------------------------------------------------
 Intercept      0.8220      0.191      4.311      0.000       0.444       1.200
 HSGPA          0.5655      0.088      6.438      0.000       0.391       0.740
 ==============================================================================
-Omnibus:                        1.279   Durbin-Watson:                   2.003
-Prob(Omnibus):                  0.527   Jarque-Bera (JB):                0.761
-Skew:                           0.097   Prob(JB):                        0.683
-Kurtosis:                       3.380   Cond. No.                         7.82
-==============================================================================
 
 Notes:
-[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
-"""</code></pre>
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.</code></pre>
 </div>
 </div>
 </div>
