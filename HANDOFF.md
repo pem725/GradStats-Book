@@ -96,6 +96,8 @@ all IBM-only commands, all now falling back cleanly rather than publishing.
 ## Log
 
 <!-- newest first; sync/handoff.py writes here -->
+- **RELEASE** `2026-11-30 09:26:01` claude — claude Python summary() tabs in ch12/13/14/15/30 now print(summary(slim=True)) - no Summary repr, no Date/Time, ch14 n=5 omni warning filtered by name [at c135599 (uncommitted changes present)]
+- **CLAIM** `2026-11-30 09:22:48` claude — claude Cleaning ch14 Python tabs: statsmodels n=5 warning + Summary class echo [at c135599]
 - **RELEASE** `2026-11-29 16:13:04` claude — CI now render -> review/check_pages.py -> publish(render:false). Gate fails on page >1MB or >25 NaN/Inf in output. Tested: live site passes (6 warnings), Sept ch09 fails both rules. Watching first run. [at 40934ad (uncommitted changes present)]
 - **CLAIM** `2026-11-29 16:12:53` claude — Adding review/check_pages.py as a gate between render and publish in CI [at 40934ad (uncommitted changes present)]
 - **RELEASE** `2026-11-29 14:06:25` claude — Cloudflare Web Analytics beacon added via _analytics.html + include-in-header; verified in ch02 render. Dashboard: Cloudflare > Web analytics > pem725.github.io. Pushed. [at 55dbc32 (uncommitted changes present)]

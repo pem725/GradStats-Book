@@ -99,8 +99,12 @@ import pandas as pd
 df = pd.read_csv("data/sim/ch14-toy.csv")
 
 import statsmodels.formula.api as smf
+import warnings
+# summary() always runs a normality test that needs 8+ cases; with our 5 it
+# warns. slim=True doesn't print that test, so the warning is just noise.
+warnings.filterwarnings("ignore", message="omni_normtest")
 m1 = smf.ols("y ~ x", data=df).fit()
-m1.summary()
+print(m1.summary(slim=True))
 ```
 :::
 
@@ -297,12 +301,16 @@ import pandas as pd
 df = pd.read_csv("data/sim/ch14-toy.csv")
 
 import statsmodels.formula.api as smf
+import warnings
+# summary() always runs a normality test that needs 8+ cases; with our 5 it
+# warns. slim=True doesn't print that test, so the warning is just noise.
+warnings.filterwarnings("ignore", message="omni_normtest")
 
 def z(v):
     return (v - v.mean()) / v.std()
 
 d2 = df.assign(zy=z(df.y), zx=z(df.x))
-smf.ols("zy ~ zx - 1", data=d2).fit().summary()
+print(smf.ols("zy ~ zx - 1", data=d2).fit().summary(slim=True))
 ```
 :::
 
@@ -357,7 +365,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 gpa = pd.read_csv("data/gpa.csv")
 m3 = smf.ols("CollegeGPA ~ HSGPA", data=gpa).fit()
-m3.summary()
+print(m3.summary(slim=True))
 ```
 :::
 
