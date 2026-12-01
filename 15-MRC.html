@@ -1550,17 +1550,17 @@ F-test: 3 models fitted on 200 observations
 <span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="co"># typ=1 is the sequential (Type I) split, so the credit depends on term</span></span>
 <span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="co"># order; swap the formula terms and the sums of squares move.</span></span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>anova_lm(smf.ols(<span class="st">"y ~ x1 + x2"</span>, data<span class="op">=</span>df).fit(), typ<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>anova_lm(smf.ols(<span class="st">"y ~ x2 + x1"</span>, data<span class="op">=</span>df).fit(), typ<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>anova_lm(smf.ols(<span class="st">"y ~ x1 + x2"</span>, data<span class="op">=</span>df).fit(), typ<span class="op">=</span><span class="dv">1</span>).<span class="bu">round</span>({<span class="st">"sum_sq"</span>: <span class="dv">2</span>, <span class="st">"mean_sq"</span>: <span class="dv">2</span>, <span class="st">"F"</span>: <span class="dv">2</span>})</span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>anova_lm(smf.ols(<span class="st">"y ~ x2 + x1"</span>, data<span class="op">=</span>df).fit(), typ<span class="op">=</span><span class="dv">1</span>).<span class="bu">round</span>({<span class="st">"sum_sq"</span>: <span class="dv">2</span>, <span class="st">"mean_sq"</span>: <span class="dv">2</span>, <span class="st">"F"</span>: <span class="dv">2</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>             df      sum_sq    mean_sq          F        PR(&gt;F)
-x1          1.0   92.771667  92.771667  85.307580  4.148334e-17
-x2          1.0   22.077438  22.077438  20.301163  1.132804e-05
-Residual  197.0  214.236748   1.087496        NaN           NaN
-             df      sum_sq     mean_sq          F        PR(&gt;F)
-x2          1.0  100.055608  100.055608  92.005480  4.016262e-18
-x1          1.0   14.793497   14.793497  13.603264  2.920044e-04
-Residual  197.0  214.236748    1.087496        NaN           NaN</code></pre>
+<pre><code>             df  sum_sq  mean_sq      F        PR(&gt;F)
+x1          1.0   92.77    92.77  85.31  4.148334e-17
+x2          1.0   22.08    22.08  20.30  1.132804e-05
+Residual  197.0  214.24     1.09    NaN           NaN
+             df  sum_sq  mean_sq      F        PR(&gt;F)
+x2          1.0  100.06   100.06  92.01  4.016262e-18
+x1          1.0   14.79    14.79  13.60  2.920044e-04
+Residual  197.0  214.24     1.09    NaN           NaN</code></pre>
 </div>
 </div>
 </div>
@@ -1653,13 +1653,13 @@ F-test: 2 models fitted on 200 observations
 <span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.anova <span class="im">import</span> anova_lm</span>
 <span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Type III (unique) sums of squares: each term controlling for all others.</span></span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>anova_lm(smf.ols(<span class="st">"y ~ x1 + x2"</span>, data<span class="op">=</span>df).fit(), typ<span class="op">=</span><span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>anova_lm(smf.ols(<span class="st">"y ~ x1 + x2"</span>, data<span class="op">=</span>df).fit(), typ<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>({<span class="st">"sum_sq"</span>: <span class="dv">2</span>, <span class="st">"mean_sq"</span>: <span class="dv">2</span>, <span class="st">"F"</span>: <span class="dv">2</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>               sum_sq     df          F    PR(&gt;F)
-Intercept    0.717364    1.0   0.659648  0.417665
-x1          14.793497    1.0  13.603264  0.000292
-x2          22.077438    1.0  20.301163  0.000011
-Residual   214.236748  197.0        NaN       NaN</code></pre>
+<pre><code>           sum_sq     df      F    PR(&gt;F)
+Intercept    0.72    1.0   0.66  0.417665
+x1          14.79    1.0  13.60  0.000292
+x2          22.08    1.0  20.30  0.000011
+Residual   214.24  197.0    NaN       NaN</code></pre>
 </div>
 </div>
 </div>

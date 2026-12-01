@@ -1028,11 +1028,11 @@ F-statistic: 8.06 on 90 observations and 2 degrees of freedom, p-value: 0.0006</
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.anova <span class="im">import</span> anova_lm</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>anova_lm(smf.ols(<span class="st">"growth ~ dose"</span>, data<span class="op">=</span>df).fit())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>anova_lm(smf.ols(<span class="st">"growth ~ dose"</span>, data<span class="op">=</span>df).fit()).<span class="bu">round</span>({<span class="st">"sum_sq"</span>: <span class="dv">2</span>, <span class="st">"mean_sq"</span>: <span class="dv">2</span>, <span class="st">"F"</span>: <span class="dv">2</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>            df      sum_sq    mean_sq         F    PR(&gt;F)
-dose       2.0  165.727050  82.863525  8.056913  0.000616
-Residual  87.0  894.775284  10.284773       NaN       NaN</code></pre>
+<pre><code>            df  sum_sq  mean_sq     F    PR(&gt;F)
+dose       2.0  165.73    82.86  8.06  0.000616
+Residual  87.0  894.78    10.28   NaN       NaN</code></pre>
 </div>
 </div>
 </div>
@@ -1114,14 +1114,38 @@ Residual  87.0  894.775284  10.284773       NaN       NaN</code></pre>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="cell">
 <pre class="pspp cell-code"><code>INSERT FILE='data/sim/ch17-dose.sps'.
-REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT growth /METHOD=ENTER dose.</code></pre>
+* REGRESSION needs numbers, not labels, so spell dose out as two 0/1 codes.
+* No fertilizer is the comparison group, the same as R.
+COMPUTE low  = (dose = 'low').
+COMPUTE high = (dose = 'high').
+REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT growth /METHOD=ENTER low high.</code></pre>
 <div class="cell-output cell-output-stdout">
-<pre><code>/tmp/RtmpEqcRK4/file31b075d207f4.sps:2.70-2.73: warning: REGRESSION: dose is
-not a numeric variable.  It will not be included in the variable list.
-    2 | REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT growth /METHOD=ENTER
-dose.
-      |
-^~~~</code></pre>
+<pre><code>                   Model Summary (growth)
++---+--------+-----------------+--------------------------+
+| R |R Square|Adjusted R Square|Std. Error of the Estimate|
++---+--------+-----------------+--------------------------+
+|.40|     .16|              .14|                      3.21|
++---+--------+-----------------+--------------------------+
+
+                   ANOVA (growth)
++----------+--------------+--+-----------+----+----+
+|          |Sum of Squares|df|Mean Square|  F |Sig.|
++----------+--------------+--+-----------+----+----+
+|Regression|        165.73| 2|      82.86|8.06|.001|
+|Residual  |        894.78|87|      10.28|    |    |
+|Total     |       1060.50|89|           |    |    |
++----------+--------------+--+-----------+----+----+
+
+                             Coefficients (growth)
++----------+----------------------------+-------------------------+-----+----+
+|          | Unstandardized Coefficients|Standardized Coefficients|     |    |
+|          +-----------+----------------+-------------------------+     |    |
+|          |     B     |   Std. Error   |           Beta          |  t  |Sig.|
++----------+-----------+----------------+-------------------------+-----+----+
+|(Constant)|      11.04|             .59|                      .00|18.86|.000|
+|low       |        .81|             .83|                      .11|  .98|.331|
+|high      |       3.20|             .83|                      .44| 3.86|.000|
++----------+-----------+----------------+-------------------------+-----+----+</code></pre>
 </div>
 </div>
 </div>
@@ -1151,13 +1175,13 @@ dose: none   -3.19644    0.828041  -3.86    0.0002   -4.84226  -1.55062
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.anova <span class="im">import</span> anova_lm</span>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> smf.ols(<span class="st">"growth ~ dose"</span>, data<span class="op">=</span>df).fit()</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>anova_lm(fit)                  <span class="co"># the regression's F test == the ANOVA</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>fit.fvalue</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>anova_lm(fit).<span class="bu">round</span>({<span class="st">"sum_sq"</span>: <span class="dv">2</span>, <span class="st">"mean_sq"</span>: <span class="dv">2</span>, <span class="st">"F"</span>: <span class="dv">2</span>})  <span class="co"># the regression's F test == the ANOVA</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(<span class="bu">float</span>(fit.fvalue), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>            df      sum_sq    mean_sq         F    PR(&gt;F)
-dose       2.0  165.727050  82.863525  8.056913  0.000616
-Residual  87.0  894.775284  10.284773       NaN       NaN
-np.float64(8.05691308528772)</code></pre>
+<pre><code>            df  sum_sq  mean_sq     F    PR(&gt;F)
+dose       2.0  165.73    82.86  8.06  0.000616
+Residual  87.0  894.78    10.28   NaN       NaN
+8.06</code></pre>
 </div>
 </div>
 </div>

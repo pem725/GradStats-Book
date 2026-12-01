@@ -848,7 +848,9 @@ window.Quarto = {
 * Same question, three ways: t-test, ANOVA, regression.
 T-TEST GROUPS=group('control' 'treatment') /VARIABLES=y.
 ONEWAY y BY group /STATISTICS DESCRIPTIVES.
-REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT y /METHOD=ENTER group.</code></pre>
+* REGRESSION needs a number, not a label: code treatment 1, control 0.
+COMPUTE treatment = (group = 'treatment').
+REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT y /METHOD=ENTER treatment.</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>               Group Statistics
 +-----------+--+----+--------------+---------+
@@ -905,10 +907,31 @@ REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT y /METHOD=ENTER group.</code></p
 |  Total         |         74.06|79|           |     |    |
 +----------------+--------------+--+-----------+-----+----+
 
-/tmp/RtmpiC8NOH/file2f2b2eb419f6.sps:5.65-5.69: warning: REGRESSION: group is
-not a numeric variable.  It will not be included in the variable list.
-    5 | REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT y /METHOD=ENTER group.
-      |                                                                 ^~~~~</code></pre>
+                     Model Summary (y)
++---+--------+-----------------+--------------------------+
+| R |R Square|Adjusted R Square|Std. Error of the Estimate|
++---+--------+-----------------+--------------------------+
+|.40|     .16|              .15|                       .89|
++---+--------+-----------------+--------------------------+
+
+                      ANOVA (y)
++----------+--------------+--+-----------+-----+----+
+|          |Sum of Squares|df|Mean Square|  F  |Sig.|
++----------+--------------+--+-----------+-----+----+
+|Regression|         11.71| 1|      11.71|14.65|.000|
+|Residual  |         62.35|78|        .80|     |    |
+|Total     |         74.06|79|           |     |    |
++----------+--------------+--+-----------+-----+----+
+
+                               Coefficients (y)
++----------+----------------------------+-------------------------+----+----+
+|          | Unstandardized Coefficients|Standardized Coefficients|    |    |
+|          +-----------+----------------+-------------------------+    |    |
+|          |     B     |   Std. Error   |           Beta          |  t |Sig.|
++----------+-----------+----------------+-------------------------+----+----+
+|(Constant)|       -.12|             .14|                      .00|-.83|.411|
+|treatment |        .77|             .20|                      .40|3.83|.000|
++----------+-----------+----------------+-------------------------+----+----+</code></pre>
 </div>
 </div>
 </div>
@@ -962,13 +985,13 @@ group: treatment   0.765134    0.199926   3.83    0.0003   0.367112   1.16316
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>stats.ttest_ind(df.y[df.group <span class="op">==</span> <span class="st">"control"</span>], df.y[df.group <span class="op">==</span> <span class="st">"treatment"</span>])</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> smf.ols(<span class="st">"y ~ group"</span>, data<span class="op">=</span>df).fit()</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>anova_lm(fit)                  <span class="co"># the ANOVA</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>anova_lm(fit).<span class="bu">round</span>({<span class="st">"sum_sq"</span>: <span class="dv">2</span>, <span class="st">"mean_sq"</span>: <span class="dv">2</span>, <span class="st">"F"</span>: <span class="dv">2</span>})  <span class="co"># the ANOVA</span></span>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fit.summary(slim<span class="op">=</span><span class="va">True</span>))  <span class="co"># the regression</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>TtestResult(statistic=np.float64(-3.8270867244982787), pvalue=np.float64(0.00026008567897510494), df=np.float64(78.0))
-            df     sum_sq    mean_sq          F   PR(&gt;F)
-group      1.0  11.708594  11.708594  14.646593  0.00026
-Residual  78.0  62.353772   0.799407        NaN      NaN
+            df  sum_sq  mean_sq      F   PR(&gt;F)
+group      1.0   11.71    11.71  14.65  0.00026
+Residual  78.0   62.35     0.80    NaN      NaN
                             OLS Regression Results                            
 ==============================================================================
 Dep. Variable:                      y   R-squared:                       0.158
