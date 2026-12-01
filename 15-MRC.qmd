@@ -327,8 +327,8 @@ from statsmodels.stats.anova import anova_lm
 
 # typ=1 is the sequential (Type I) split, so the credit depends on term
 # order; swap the formula terms and the sums of squares move.
-anova_lm(smf.ols("y ~ x1 + x2", data=df).fit(), typ=1)
-anova_lm(smf.ols("y ~ x2 + x1", data=df).fit(), typ=1)
+anova_lm(smf.ols("y ~ x1 + x2", data=df).fit(), typ=1).round({"sum_sq": 2, "mean_sq": 2, "F": 2})
+anova_lm(smf.ols("y ~ x2 + x1", data=df).fit(), typ=1).round({"sum_sq": 2, "mean_sq": 2, "F": 2})
 ```
 :::
 
@@ -378,7 +378,7 @@ import statsmodels.formula.api as smf
 from statsmodels.stats.anova import anova_lm
 
 # Type III (unique) sums of squares: each term controlling for all others.
-anova_lm(smf.ols("y ~ x1 + x2", data=df).fit(), typ=3)
+anova_lm(smf.ols("y ~ x1 + x2", data=df).fit(), typ=3).round({"sum_sq": 2, "mean_sq": 2, "F": 2})
 ```
 :::
 

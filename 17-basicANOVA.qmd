@@ -120,7 +120,7 @@ df = pd.read_csv("data/sim/ch17-dose.csv")
 
 import statsmodels.formula.api as smf
 from statsmodels.stats.anova import anova_lm
-anova_lm(smf.ols("growth ~ dose", data=df).fit())
+anova_lm(smf.ols("growth ~ dose", data=df).fit()).round({"sum_sq": 2, "mean_sq": 2, "F": 2})
 ```
 :::
 
@@ -147,7 +147,11 @@ tibble(
 ### SPSS
 ```{pspp}
 INSERT FILE='data/sim/ch17-dose.sps'.
-REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT growth /METHOD=ENTER dose.
+* REGRESSION needs numbers, not labels, so spell dose out as two 0/1 codes.
+* No fertilizer is the comparison group, the same as R.
+COMPUTE low  = (dose = 'low').
+COMPUTE high = (dose = 'high').
+REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT growth /METHOD=ENTER low high.
 ```
 ### Julia
 ```{julia}
@@ -165,8 +169,8 @@ df = pd.read_csv("data/sim/ch17-dose.csv")
 import statsmodels.formula.api as smf
 from statsmodels.stats.anova import anova_lm
 fit = smf.ols("growth ~ dose", data=df).fit()
-anova_lm(fit)                  # the regression's F test == the ANOVA
-fit.fvalue
+anova_lm(fit).round({"sum_sq": 2, "mean_sq": 2, "F": 2})  # the regression's F test == the ANOVA
+round(float(fit.fvalue), 2)
 ```
 :::
 

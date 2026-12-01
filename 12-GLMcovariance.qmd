@@ -55,7 +55,9 @@ INSERT FILE='data/sim/ch12-groups.sps'.
 * Same question, three ways: t-test, ANOVA, regression.
 T-TEST GROUPS=group('control' 'treatment') /VARIABLES=y.
 ONEWAY y BY group /STATISTICS DESCRIPTIVES.
-REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT y /METHOD=ENTER group.
+* REGRESSION needs a number, not a label: code treatment 1, control 0.
+COMPUTE treatment = (group = 'treatment').
+REGRESSION /STATISTICS COEFF R ANOVA /DEPENDENT y /METHOD=ENTER treatment.
 ```
 ### Julia
 ```{julia}
@@ -78,7 +80,7 @@ from statsmodels.stats.anova import anova_lm
 
 stats.ttest_ind(df.y[df.group == "control"], df.y[df.group == "treatment"])
 fit = smf.ols("y ~ group", data=df).fit()
-anova_lm(fit)                  # the ANOVA
+anova_lm(fit).round({"sum_sq": 2, "mean_sq": 2, "F": 2})  # the ANOVA
 print(fit.summary(slim=True))  # the regression
 ```
 :::

@@ -96,6 +96,8 @@ all IBM-only commands, all now falling back cleanly rather than publishing.
 ## Log
 
 <!-- newest first; sync/handoff.py writes here -->
+- **RELEASE** `2026-12-01 06:20:58` claude — claude PSPP REGRESSION ch12/17 now 0/1 codes (F matches R); Python anova_lm tables round SS/MS/F to 2, p left unrounded; ch08 PSPP figure left - palette/axes not controllable [at 3786fd3 (uncommitted changes present)]
+- **CLAIM** `2026-12-01 06:14:02` claude — claude Batch: PSPP REGRESSION warnings ch12/17, Python anova_lm 2-decimals, ch08 PSPP figure [at 3786fd3]
 - **RELEASE** `2026-11-30 09:26:01` claude — claude Python summary() tabs in ch12/13/14/15/30 now print(summary(slim=True)) - no Summary repr, no Date/Time, ch14 n=5 omni warning filtered by name [at c135599 (uncommitted changes present)]
 - **CLAIM** `2026-11-30 09:22:48` claude — claude Cleaning ch14 Python tabs: statsmodels n=5 warning + Summary class echo [at c135599]
 - **RELEASE** `2026-11-29 16:13:04` claude — CI now render -> review/check_pages.py -> publish(render:false). Gate fails on page >1MB or >25 NaN/Inf in output. Tested: live site passes (6 warnings), Sept ch09 fails both rules. Watching first run. [at 40934ad (uncommitted changes present)]

@@ -163,7 +163,7 @@ Giant research libraries (`CRC.bib` 4.9 MB, `delphi.bib` 3.8 MB) are deliberatel
 - [ ] **Ch. 10 `RELIABILITY /MODEL=ALPHA`** — reserved for Jeff Stuewig to write.
 - [ ] **`foreword.qmd`** — awaiting the invited colleague.
 - [ ] **Voice/structure review** of the drafted chapters (PEM).
-- [ ] **Remove the ten raw PSPP error blocks** from the published book and make the PSPP engine expose execution failures.
+- [x] ~~**Remove the ten raw PSPP error blocks**~~ — by 2026-12-01 only two remained on the live site, both `REGRESSION` warnings: ch12 `group` and ch17 `dose` were strings, so PSPP dropped them and ran a regression with no predictor. Now spelled out as 0/1 codes with `COMPUTE`; F matches R (14.65, 8.06). *Making the engine fail loudly on PSPP errors is still open.*
 - [ ] **Review code and statistical claims** using the evidence ledger in `handoffs/`.
 
 All seven tabsets in `10-reliability.qmd` now agree to the printed two decimals across
