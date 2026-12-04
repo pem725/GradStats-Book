@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-9c3a1e1c6575ec7941e65798f543bd82.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-73580860b672d239471ea850d19a6832.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-0ee5774c3019bca824a5692878fce634.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-73580860b672d239471ea850d19a6832.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-3bb05aa0c057fc06927df7ad034ef472.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -920,16 +920,16 @@ MEANS TABLES=happy BY pet
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"data/sim/ch18-pets.csv"</span>, DataFrame)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>df.pet <span class="op">=</span> <span class="fu">categorical</span>(df.pet; levels <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"fish"</span>, <span class="st">"pig"</span>, <span class="st">"dog"</span>])</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">combine</span>(<span class="fu">groupby</span>(df, <span class="op">:</span>pet), <span class="op">:</span>happy <span class="op">=&gt;</span> mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">combine</span>(<span class="fu">groupby</span>(df, <span class="op">:</span>pet), <span class="op">:</span>happy <span class="op">=&gt;</span> (x <span class="op">-&gt;</span> <span class="fu">round</span>(<span class="fu">mean</span>(x), digits <span class="op">=</span> <span class="fl">3</span>)) <span class="op">=&gt;</span> <span class="op">:</span>happy_mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>4×2 DataFrame
  Row │ pet   happy_mean
      │ Cat…  Float64
 ─────┼──────────────────
-   1 │ cat     -2.53901
-   2 │ fish    -1.15963
-   3 │ pig      0.3715
-   4 │ dog      1.19638</code></pre>
+   1 │ cat       -2.539
+   2 │ fish      -1.16
+   3 │ pig        0.372
+   4 │ dog        1.196</code></pre>
 </div>
 </div>
 </div>
@@ -2269,16 +2269,16 @@ MEANS TABLES=y1 BY f3
 <span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>d3.grp <span class="op">=</span> <span class="fu">categorical</span>(<span class="fu">map</span>(f <span class="op">-&gt;</span> <span class="fu">Dict</span>(<span class="fl">2</span><span class="op">=&gt;</span><span class="st">"A"</span>, <span class="fl">3</span><span class="op">=&gt;</span><span class="st">"B"</span>, <span class="fl">4</span><span class="op">=&gt;</span><span class="st">"C"</span>, <span class="fl">5</span><span class="op">=&gt;</span><span class="st">"D"</span>)[f], d3.f3);</span>
 <span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>                     levels <span class="op">=</span> [<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>])</span>
 <span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a><span class="fu">combine</span>(<span class="fu">groupby</span>(d3, <span class="op">:</span>grp), <span class="op">:</span>y1 <span class="op">=&gt;</span> mean, nrow <span class="op">=&gt;</span> <span class="op">:</span>n)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a><span class="fu">combine</span>(<span class="fu">groupby</span>(d3, <span class="op">:</span>grp), <span class="op">:</span>y1 <span class="op">=&gt;</span> (x <span class="op">-&gt;</span> <span class="fu">round</span>(<span class="fu">mean</span>(x), digits <span class="op">=</span> <span class="fl">3</span>)) <span class="op">=&gt;</span> <span class="op">:</span>y1_mean, nrow <span class="op">=&gt;</span> <span class="op">:</span>n)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>4×3 DataFrame
- Row │ grp   y1_mean     n
-     │ Cat…  Float64     Int64
-─────┼─────────────────────────
-   1 │ A      0.506236       5
-   2 │ B     -0.334096       7
-   3 │ C     -0.132059      11
-   4 │ D     -0.0190652      7</code></pre>
+ Row │ grp   y1_mean  n
+     │ Cat…  Float64  Int64
+─────┼──────────────────────
+   1 │ A       0.506      5
+   2 │ B      -0.334      7
+   3 │ C      -0.132     11
+   4 │ D      -0.019      7</code></pre>
 </div>
 </div>
 </div>

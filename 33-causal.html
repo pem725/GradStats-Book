@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-9c3a1e1c6575ec7941e65798f543bd82.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-73580860b672d239471ea850d19a6832.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-0ee5774c3019bca824a5692878fce634.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-73580860b672d239471ea850d19a6832.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-3bb05aa0c057fc06927df7ad034ef472.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -930,12 +930,12 @@ CORRELATIONS /VARIABLES=RES1 RES2.</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Statistics</span>, <span class="bu">GLM</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fork <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"data/sim/ch24-fork.csv"</span>, DataFrame)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(fork.X, fork.Y)                       <span class="co"># spurious association</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(<span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(X <span class="op">~</span> Z), fork)),</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(Y <span class="op">~</span> Z), fork)))   <span class="co"># control Z: it vanishes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(fork.X, fork.Y), digits <span class="op">=</span> <span class="fl">2</span>)                       <span class="co"># spurious association</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(<span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(X <span class="op">~</span> Z), fork)),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>          <span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(Y <span class="op">~</span> Z), fork))), digits <span class="op">=</span> <span class="fl">2</span>)   <span class="co"># control Z: it vanishes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.4923185173578743
--0.01952928500856179</code></pre>
+<pre><code>0.49
+-0.02</code></pre>
 </div>
 </div>
 </div>
@@ -1092,12 +1092,12 @@ CORRELATIONS /VARIABLES=RES1 RES2.</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Statistics</span>, <span class="bu">GLM</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>pipe <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"data/sim/ch24-pipe.csv"</span>, DataFrame)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(pipe.X, pipe.Y)                       <span class="co"># the real, total effect</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(<span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(X <span class="op">~</span> M), pipe)),</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(Y <span class="op">~</span> M), pipe)))   <span class="co"># control M: effect blocked</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(pipe.X, pipe.Y), digits <span class="op">=</span> <span class="fl">2</span>)                       <span class="co"># the real, total effect</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(<span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(X <span class="op">~</span> M), pipe)),</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>          <span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(Y <span class="op">~</span> M), pipe))), digits <span class="op">=</span> <span class="fl">2</span>)   <span class="co"># control M: effect blocked</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.575595389611193
--0.013876523768980452</code></pre>
+<pre><code>0.58
+-0.01</code></pre>
 </div>
 </div>
 </div>
@@ -1254,12 +1254,12 @@ CORRELATIONS /VARIABLES=RES1 RES2.</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Statistics</span>, <span class="bu">GLM</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>collider <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"data/sim/ch24-collider.csv"</span>, DataFrame)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(collider.X, collider.Y)                       <span class="co"># correctly ~ 0</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(<span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(X <span class="op">~</span> Z), collider)),</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(Y <span class="op">~</span> Z), collider)))   <span class="co"># control Z: spurious!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(collider.X, collider.Y), digits <span class="op">=</span> <span class="fl">2</span>)                       <span class="co"># correctly ~ 0</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(<span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(X <span class="op">~</span> Z), collider)),</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>          <span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="pp">@formula</span>(Y <span class="op">~</span> Z), collider))), digits <span class="op">=</span> <span class="fl">2</span>)   <span class="co"># control Z: spurious!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>-0.04197808521926873
--0.5084718310467718</code></pre>
+<pre><code>-0.04
+-0.51</code></pre>
 </div>
 </div>
 </div>
