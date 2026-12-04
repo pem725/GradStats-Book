@@ -52,7 +52,8 @@ d = CSV.read("data/sim/appendix-d.csv", DataFrame)
 d.group = categorical(d.group)
 
 using Statistics
-describe(d[:, [:x, :y]], :mean, :std, :min, :max)
+mapcols(c -> c isa Vector{Float64} ? round.(c, digits = 2) : c,
+        describe(d[:, [:x, :y]], :mean, :std, :min, :max))
 ```
 ### Python
 ```{python}
@@ -83,7 +84,7 @@ d = CSV.read("data/sim/appendix-d.csv", DataFrame)
 d.group = categorical(d.group)
 
 using Statistics
-cor(d.x, d.y)
+round(cor(d.x, d.y), digits = 2)
 ```
 ### Python
 ```{python}
@@ -235,7 +236,7 @@ X = Matrix(it)
 Z = (X .- mean(X, dims = 1)) ./ std(X, dims = 1)
 
 M = fit(PCA, Z'; maxoutdim = 4)
-principalvars(M)        # variance along each component
+round.(principalvars(M), digits = 2)   # variance along each component
 ```
 ### Python
 ```{python}

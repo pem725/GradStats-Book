@@ -64,7 +64,8 @@ df = CSV.read("data/sim/ch21-invariance.csv", DataFrame)
 using Statistics, DataFrames, HypothesisTests
 # Assumes df holds :trait, :composite, and the group factor :grp.
 # Group means: true trait (equal by construction) and observed composite, by group.
-combine(groupby(df, :grp), :trait => mean, :composite => mean)
+combine(groupby(df, :grp), :trait => (x -> round(mean(x), digits = 2)) => :trait_mean,
+                           :composite => (x -> round(mean(x), digits = 2)) => :composite_mean)
 # Independent-groups (Welch) t-test comparing the composite across groups.
 UnequalVarianceTTest(df.composite[df.grp .== "A"], df.composite[df.grp .== "B"])
 ```

@@ -201,7 +201,7 @@ LIST VARIABLES=measure score lo hi POMP.
 using CSV, DataFrames
 df = CSV.read("data/sim/ch05-pomp.csv", DataFrame)
 
-df.POMP = 100 .* (df.score .- df.lo) ./ (df.hi .- df.lo)
+df.POMP = round.(100 .* (df.score .- df.lo) ./ (df.hi .- df.lo), digits = 2)
 df
 ```
 

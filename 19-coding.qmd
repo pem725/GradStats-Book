@@ -64,7 +64,7 @@ using CSV, DataFrames, CategoricalArrays, GLM, StatsModels, Statistics
 df = CSV.read("data/sim/ch18-pets.csv", DataFrame)
 df.pet = categorical(df.pet; levels = ["cat", "fish", "pig", "dog"])
 
-combine(groupby(df, :pet), :happy => mean)
+combine(groupby(df, :pet), :happy => (x -> round(mean(x), digits = 3)) => :happy_mean)
 ```
 ### Python
 ```{python}
@@ -598,7 +598,7 @@ d3 = CSV.read("data/mod3data.csv", DataFrame)
 d3.grp = categorical(map(f -> Dict(2=>"A", 3=>"B", 4=>"C", 5=>"D")[f], d3.f3);
                      levels = ["A", "B", "C", "D"])
 
-combine(groupby(d3, :grp), :y1 => mean, nrow => :n)
+combine(groupby(d3, :grp), :y1 => (x -> round(mean(x), digits = 3)) => :y1_mean, nrow => :n)
 ```
 ### Python
 ```{python}

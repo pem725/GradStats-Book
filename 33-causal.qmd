@@ -65,9 +65,9 @@ CORRELATIONS /VARIABLES=RES1 RES2.
 using CSV, DataFrames, Statistics, GLM
 fork = CSV.read("data/sim/ch24-fork.csv", DataFrame)
 
-cor(fork.X, fork.Y)                       # spurious association
-cor(residuals(lm(@formula(X ~ Z), fork)),
-    residuals(lm(@formula(Y ~ Z), fork)))   # control Z: it vanishes
+round(cor(fork.X, fork.Y), digits = 2)                       # spurious association
+round(cor(residuals(lm(@formula(X ~ Z), fork)),
+          residuals(lm(@formula(Y ~ Z), fork))), digits = 2)   # control Z: it vanishes
 ```
 ### Python
 ```{python}
@@ -117,9 +117,9 @@ CORRELATIONS /VARIABLES=RES1 RES2.
 using CSV, DataFrames, Statistics, GLM
 pipe = CSV.read("data/sim/ch24-pipe.csv", DataFrame)
 
-cor(pipe.X, pipe.Y)                       # the real, total effect
-cor(residuals(lm(@formula(X ~ M), pipe)),
-    residuals(lm(@formula(Y ~ M), pipe)))   # control M: effect blocked
+round(cor(pipe.X, pipe.Y), digits = 2)                       # the real, total effect
+round(cor(residuals(lm(@formula(X ~ M), pipe)),
+          residuals(lm(@formula(Y ~ M), pipe))), digits = 2)   # control M: effect blocked
 ```
 ### Python
 ```{python}
@@ -169,9 +169,9 @@ CORRELATIONS /VARIABLES=RES1 RES2.
 using CSV, DataFrames, Statistics, GLM
 collider = CSV.read("data/sim/ch24-collider.csv", DataFrame)
 
-cor(collider.X, collider.Y)                       # correctly ~ 0
-cor(residuals(lm(@formula(X ~ Z), collider)),
-    residuals(lm(@formula(Y ~ Z), collider)))   # control Z: spurious!
+round(cor(collider.X, collider.Y), digits = 2)                       # correctly ~ 0
+round(cor(residuals(lm(@formula(X ~ Z), collider)),
+          residuals(lm(@formula(Y ~ Z), collider))), digits = 2)   # control Z: spurious!
 ```
 ### Python
 ```{python}

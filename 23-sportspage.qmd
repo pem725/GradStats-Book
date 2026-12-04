@@ -134,8 +134,8 @@ using CSV, DataFrames, Statistics, Plots
 h = CSV.read("data/mlb_hitters_2026.csv", DataFrame)
 
 using Statistics
-std(h.OPS[h.PA .< 20])        # tiny samples: huge spread
-std(h.OPS[h.PA .>= 200])      # big samples: tight
+round(std(h.OPS[h.PA .< 20]), digits = 2)    # tiny samples: huge spread
+round(std(h.OPS[h.PA .>= 200]), digits = 2)  # big samples: tight
 
 best = argmax(h.OPS)
 h.OPS[best], h.PA[best]       # the best mark, and how few chances made it

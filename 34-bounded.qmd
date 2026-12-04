@@ -61,7 +61,7 @@ combine(groupby(d, :group),
         nrow => :n,
         :wellbeing => (x -> sum(x .== 0)) => :at_floor,
         :wellbeing => minimum => :lowest,
-        :wellbeing => maximum => :highest)
+        :wellbeing => (x -> round(maximum(x), digits = 2)) => :highest)
 ```
 ### Python
 ```{python}

@@ -404,14 +404,24 @@ knitr::knit_engines$set(julia = function(options) {
     'ENV["GKSwstype"] = "100"',
     sprintf('src = read("%s", String)', user),
     'parsed = Meta.parseall(src)',
-    'silent = (:(=), :using, :import, :function, :macro, :const, :struct, :module)',
-    'for ex in parsed.args',
+    # In-place updates (`x ./= sum(x)`, `n += 1`) are assignments too: echoing
+    # them dumped a 1000-number vector under a ch20 figure.
+    'silent = (:(=), :using, :import, :function, :macro, :const, :struct, :module,',
+    '          Symbol(".="), :+=, :-=, :*=, :/=, Symbol(".+="), Symbol(".-="),',
+    '          Symbol(".*="), Symbol("./="))',
+    # Random.seed!() returns the generator, which would print "TaskLocalRNG()".
+    # It says nothing to a reader, so treat any RNG as silent.
+    'is_rng(v) = nameof(supertype(typeof(v))) === :AbstractRNG',
+    # `a = 1; a ./= 2` on one line parses as a single :toplevel block, which
+    # would be echoed whole; split it so each part is judged on its own.
+    'flat(ex) = (ex isa Expr && ex.head === :toplevel) ? reduce(vcat, map(flat, ex.args); init = Any[]) : Any[ex]',
+    'for ex in flat(parsed)',
     '    isa(ex, LineNumberNode) && continue',
     '    val = Core.eval(Main, ex)',
     '    # assignments and imports stay quiet, the way they do in R and Python;',
     '    # a bare expression shows its value, the way it would at the REPL',
     '    (isa(ex, Expr) && ex.head in silent) && continue',
-    '    val === nothing || display(val)',
+    '    (val === nothing || is_rng(val)) || display(val)',
     'end',
     'try',
     '    if isdefined(Main, :Plots) && Plots.current() !== nothing',

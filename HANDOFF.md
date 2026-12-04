@@ -96,6 +96,8 @@ all IBM-only commands, all now falling back cleanly rather than publishing.
 ## Log
 
 <!-- newest first; sync/handoff.py writes here -->
+- **RELEASE** `2026-12-04 05:31:09` claude — claude Julia outputs rounded book-wide; engine silences RNG/in-place updates and splits a;b lines; full render clean, figures unchanged [at 89d2c83 (uncommitted changes present)]
+- **CLAIM** `2026-12-04 05:16:34` claude — claude Julia tabs: round long-decimal outputs book-wide [at 89d2c83]
 - **RELEASE** `2026-12-04 05:14:42` claude — claude np.float64/int64 leaks fixed book-wide; engine now drops matplotlib return values (Line2D/Text) from echo; ch20 Julia+Python posteriors now shown; CLAUDE.md rule added [at c8d787e (uncommitted changes present)]
 - **CLAIM** `2026-12-04 05:03:04` claude — claude Fix np.float64 repr leaks in Python tabs: ch03,04,07,18,19,20,23,24,33 [at c8d787e]
 - **RELEASE** `2026-12-04 04:58:10` claude — claude scipy t-test/pearsonr results now print one formatted line (ch12,13,32,appendix); np.float64 leaks remain on ~10 other pages [at 766f17f (uncommitted changes present)]

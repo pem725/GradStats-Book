@@ -99,8 +99,8 @@ samp = CSV.read("data/sim/ch25-skewed-sample.csv", DataFrame).samp
 
 boot_means = [mean(sample(samp, length(samp), replace = true)) for _ in 1:2000]
 
-mean(samp), std(boot_means),
-quantile(boot_means, 0.025), quantile(boot_means, 0.975)
+round.((mean(samp), std(boot_means),
+        quantile(boot_means, 0.025), quantile(boot_means, 0.975)), digits = 2)
 ```
 ### Python
 ```{python}
@@ -233,7 +233,7 @@ perm = [begin
           mean(value[s .== 2]) - mean(value[s .== 1])
         end for _ in 1:5000]
 
-obs, mean(abs.(perm) .>= abs(obs))        # two-sided p-value
+round(obs, digits = 2), mean(abs.(perm) .>= abs(obs))   # difference, two-sided p-value
 ```
 ### Python
 ```{python}
@@ -292,7 +292,7 @@ samp = CSV.read("data/sim/ch25-skewed-sample.csv", DataFrame).samp
 jk = [mean(samp[setdiff(1:end, i)]) for i in eachindex(samp)]
 n  = length(samp)
 
-mean(jk), sqrt((n - 1) * mean((jk .- mean(jk)).^2))   # jackknife mean and SE
+round.((mean(jk), sqrt((n - 1) * mean((jk .- mean(jk)).^2))), digits = 2)   # jackknife mean and SE
 ```
 ### Python
 ```{python}
@@ -346,7 +346,7 @@ EXAMINE VARIABLES=z /STATISTICS=DESCRIPTIVES.
 using CSV, DataFrames, Statistics, StatsBase
 z = CSV.read("data/sim/ch25-outlier.csv", DataFrame).z
 
-mean(z), median(z), mean(trim(z, prop = 0.10)), std(z), mad(z)
+round.((mean(z), median(z), mean(trim(z, prop = 0.10)), std(z), mad(z)), digits = 2)
 ```
 ### Python
 ```{python}
@@ -603,14 +603,15 @@ DESCRIPTIVES VARIABLES=theta /STATISTICS=MINIMUM MAXIMUM.
 ```
 ### Julia
 ```{julia}
-using Distributions, StatsBase, Statistics
+using Distributions, StatsBase, Statistics, Random
+Random.seed!(2026)
 theta = range(0, 1, length = 1000)
 prior = pdf.(Beta(2, 2), theta)
 like  = [pdf(Binomial(9, t), 6) for t in theta]
 post  = like .* prior; post ./= sum(post)
 
 draws = sample(collect(theta), Weights(post), 100_000)
-mean(draws), quantile(draws, 0.025), quantile(draws, 0.975)
+round.((mean(draws), quantile(draws, 0.025), quantile(draws, 0.975)), digits = 2)
 ```
 ### Python
 ```{python}
@@ -677,7 +678,7 @@ post ./= sum(post)
 draws = sample(collect(theta), Weights(post), 100_000)
 
 rope_lo, rope_hi = 0.45, 0.55        # "practically a fair coin"
-mean(rope_lo .< draws .< rope_hi)     # posterior probability inside the ROPE
+round(mean(rope_lo .< draws .< rope_hi), digits = 2)     # posterior probability inside the ROPE
 ```
 ### Python
 ```{python}

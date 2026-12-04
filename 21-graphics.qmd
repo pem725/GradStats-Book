@@ -305,7 +305,7 @@ GRAPH /BAR(SIMPLE) = MEAN(rate_bust_a) BY team.
 ```{julia}
 using CSV, DataFrames, Plots
 nfl = CSV.read("data/nfl_draft_by_team.csv", DataFrame)
-sort!(nfl, :rate_bust_a)          # sorted: the ranking IS the message
+nfl = sort(nfl, :rate_bust_a)     # sorted: the ranking IS the message
 
 bar(nfl.team, nfl.rate_bust_a, orientation = :horizontal, legend = false,
     xlabel = "Bust rate (no Pro Bowl)")
