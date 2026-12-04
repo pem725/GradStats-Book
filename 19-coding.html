@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-9c3a1e1c6575ec7941e65798f543bd82.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-3bb05aa0c057fc06927df7ad034ef472.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-73580860b672d239471ea850d19a6832.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-0ee5774c3019bca824a5692878fce634.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-73580860b672d239471ea850d19a6832.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -940,13 +940,13 @@ MEANS TABLES=happy BY pet
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/sim/ch18-pets.csv"</span>)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"pet"</span>] <span class="op">=</span> pd.Categorical(df.pet, categories<span class="op">=</span>[<span class="st">"cat"</span>,<span class="st">"fish"</span>,<span class="st">"pig"</span>,<span class="st">"dog"</span>])</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>df.groupby(<span class="st">"pet"</span>, observed<span class="op">=</span><span class="va">True</span>)[<span class="st">"happy"</span>].mean()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>df.groupby(<span class="st">"pet"</span>, observed<span class="op">=</span><span class="va">True</span>)[<span class="st">"happy"</span>].mean().<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>pet
-cat    -2.539008
-fish   -1.159632
-pig     0.371500
-dog     1.196379
+cat    -2.539
+fish   -1.160
+pig     0.372
+dog     1.196
 Name: happy, dtype: float64</code></pre>
 </div>
 </div>
@@ -2291,14 +2291,14 @@ MEANS TABLES=y1 BY f3
 <span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>d3[<span class="st">"grp"</span>] <span class="op">=</span> pd.Categorical(d3.f3.<span class="bu">map</span>({<span class="dv">2</span>:<span class="st">"A"</span>, <span class="dv">3</span>:<span class="st">"B"</span>, <span class="dv">4</span>:<span class="st">"C"</span>, <span class="dv">5</span>:<span class="st">"D"</span>}),</span>
 <span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>                           categories<span class="op">=</span>[<span class="st">"A"</span>,<span class="st">"B"</span>,<span class="st">"C"</span>,<span class="st">"D"</span>])</span>
 <span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a>d3.groupby(<span class="st">"grp"</span>, observed<span class="op">=</span><span class="va">True</span>)[<span class="st">"y1"</span>].agg([<span class="st">"mean"</span>, <span class="st">"size"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a>d3.groupby(<span class="st">"grp"</span>, observed<span class="op">=</span><span class="va">True</span>)[<span class="st">"y1"</span>].agg([<span class="st">"mean"</span>, <span class="st">"size"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>         mean  size
-grp                
-A    0.506236     5
-B   -0.334096     7
-C   -0.132059    11
-D   -0.019065     7</code></pre>
+<pre><code>      mean  size
+grp             
+A    0.506     5
+B   -0.334     7
+C   -0.132    11
+D   -0.019     7</code></pre>
 </div>
 </div>
 </div>
@@ -2563,9 +2563,9 @@ grp: D       -0.0243194     0.479082  -0.05    0.9599  -1.00909    0.960447
 <span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a>                           categories<span class="op">=</span>[<span class="st">"A"</span>,<span class="st">"B"</span>,<span class="st">"C"</span>,<span class="st">"D"</span>])</span>
 <span id="cb85-7"><a href="#cb85-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb85-8"><a href="#cb85-8" aria-hidden="true" tabindex="-1"></a>m_real_eff <span class="op">=</span> smf.ols(<span class="st">"y1 ~ C(grp, Sum)"</span>, data<span class="op">=</span>d3).fit()</span>
-<span id="cb85-9"><a href="#cb85-9" aria-hidden="true" tabindex="-1"></a>m_real_eff.params.iloc[<span class="dv">0</span>]      <span class="co"># intercept = unweighted mean of the four means</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb85-9"><a href="#cb85-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(m_real_eff.params.iloc[<span class="dv">0</span>], <span class="dv">3</span>))  <span class="co"># intercept = unweighted mean of the four means</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>np.float64(0.005254188740386412)</code></pre>
+<pre><code>0.005</code></pre>
 </div>
 </div>
 </div>

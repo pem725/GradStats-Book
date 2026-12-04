@@ -105,9 +105,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-9c3a1e1c6575ec7941e65798f543bd82.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-3bb05aa0c057fc06927df7ad034ef472.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-73580860b672d239471ea850d19a6832.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-0ee5774c3019bca824a5692878fce634.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-73580860b672d239471ea850d19a6832.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -967,7 +967,7 @@ EXAMINE VARIABLES=samp /STATISTICS=DESCRIPTIVES.</code></pre>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(boot_means, <span class="fl">0.025</span>), <span class="fu">quantile</span>(boot_means, <span class="fl">0.975</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>TaskLocalRNG()
-(68.73596177494252, 2.83768814377734, 63.23505358131348, 74.32706694122378)</code></pre>
+(68.73596177494252, 2.8376881437773402, 63.23505358131347, 74.32706694122378)</code></pre>
 </div>
 </div>
 </div>
@@ -981,9 +981,11 @@ EXAMINE VARIABLES=samp /STATISTICS=DESCRIPTIVES.</code></pre>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>boot_means <span class="op">=</span> np.array([rng.choice(samp, samp.size, replace<span class="op">=</span><span class="va">True</span>).mean()</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>                       <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2000</span>)])</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>samp.mean(), boot_means.std(ddof<span class="op">=</span><span class="dv">1</span>), <span class="op">*</span>np.quantile(boot_means, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> np.quantile(boot_means, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mean = </span><span class="sc">{</span>samp<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, bootstrap SE = </span><span class="sc">{</span>boot_means<span class="sc">.</span>std(ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.2f}</span><span class="ss">, "</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"95% interval = [</span><span class="sc">{</span>lo<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>hi<span class="sc">:.2f}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(np.float64(68.73596177494254), np.float64(2.840563122129077), np.float64(63.428250418126666), np.float64(74.42464227968888))</code></pre>
+<pre><code>mean = 68.74, bootstrap SE = 2.84, 95% interval = [63.43, 74.42]</code></pre>
 </div>
 </div>
 </div>
@@ -1065,25 +1067,6 @@ GRAPH /HISTOGRAM(NORMAL) = samp.</code></pre>
 <span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    plt.axvline(q, color<span class="op">=</span><span class="st">"red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
 <span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>plt.axvline(samp.mean(), color<span class="op">=</span><span class="st">"blue"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
 <span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"resampled mean"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"count"</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>(array([  2.,   6.,   5.,   6.,  14.,  18.,  29.,  50.,  43.,  75.,  70.,
-        96.,  87., 121., 116., 104., 122., 129., 136., 130., 127.,  87.,
-        78.,  74.,  73.,  46.,  28.,  24.,  35.,  19.,  16.,  12.,   4.,
-         4.,   7.,   3.,   1.,   1.,   0.,   2.]), array([60.69571094, 61.15587492, 61.6160389 , 62.07620288, 62.53636686,
-       62.99653084, 63.45669482, 63.9168588 , 64.37702278, 64.83718676,
-       65.29735074, 65.75751472, 66.2176787 , 66.67784268, 67.13800666,
-       67.59817064, 68.05833463, 68.51849861, 68.97866259, 69.43882657,
-       69.89899055, 70.35915453, 70.81931851, 71.27948249, 71.73964647,
-       72.19981045, 72.65997443, 73.12013841, 73.58030239, 74.04046637,
-       74.50063035, 74.96079433, 75.42095831, 75.88112229, 76.34128627,
-       76.80145025, 77.26161423, 77.72177821, 78.18194219, 78.64210617,
-       79.10227015]), &lt;BarContainer object of 40 artists&gt;)
-&lt;matplotlib.lines.Line2D object at 0x7796796c1cd0&gt;
-&lt;matplotlib.lines.Line2D object at 0x779678668bf0&gt;
-&lt;matplotlib.lines.Line2D object at 0x7796786aa180&gt;
-Text(0.5, 0, 'resampled mean')
-Text(0, 0.5, 'count')</code></pre>
-</div>
 <p><img src="_figs/20-beyond-unnamed-chunk-7-python.png" class="img-fluid"></p>
 </div>
 </div>
@@ -1098,27 +1081,27 @@ Text(0, 0.5, 'count')</code></pre>
 <div class="tab-content">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">value =</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="at">mean =</span> <span class="fl">0.0</span>), <span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="at">mean =</span> <span class="fl">0.8</span>)),</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">group =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">each =</span> <span class="dv">15</span>)</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>obs <span class="ot">&lt;-</span> g <span class="sc">|&gt;</span>                                        <span class="co"># the observed difference</span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">m =</span> <span class="fu">mean</span>(value), <span class="at">.by =</span> group) <span class="sc">|&gt;</span></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(group) <span class="sc">|&gt;</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">diff =</span> m[<span class="dv">2</span>] <span class="sc">-</span> m[<span class="dv">1</span>]) <span class="sc">|&gt;</span></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(diff)</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>perm <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>, \(i) {                     <span class="co"># shuffle labels 5000 times</span></span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">sample</span>(g<span class="sc">$</span>group)</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(g<span class="sc">$</span>value[s <span class="sc">==</span> <span class="dv">2</span>]) <span class="sc">-</span> <span class="fu">mean</span>(g<span class="sc">$</span>value[s <span class="sc">==</span> <span class="dv">1</span>])</span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">observed_diff =</span> obs,</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">permutation_p =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(perm) <span class="sc">&gt;=</span> <span class="fu">abs</span>(obs))) <span class="sc">|&gt;</span>   <span class="co"># two-sided p-value</span></span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">permutation_p =</span> <span class="fu">fmt_p</span>(permutation_p)) <span class="sc">|&gt;</span></span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">value =</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="at">mean =</span> <span class="fl">0.0</span>), <span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="at">mean =</span> <span class="fl">0.8</span>)),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">group =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">each =</span> <span class="dv">15</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>obs <span class="ot">&lt;-</span> g <span class="sc">|&gt;</span>                                        <span class="co"># the observed difference</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">m =</span> <span class="fu">mean</span>(value), <span class="at">.by =</span> group) <span class="sc">|&gt;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(group) <span class="sc">|&gt;</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">diff =</span> m[<span class="dv">2</span>] <span class="sc">-</span> m[<span class="dv">1</span>]) <span class="sc">|&gt;</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(diff)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>perm <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>, \(i) {                     <span class="co"># shuffle labels 5000 times</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">sample</span>(g<span class="sc">$</span>group)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(g<span class="sc">$</span>value[s <span class="sc">==</span> <span class="dv">2</span>]) <span class="sc">-</span> <span class="fu">mean</span>(g<span class="sc">$</span>value[s <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">observed_diff =</span> obs,</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">permutation_p =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(perm) <span class="sc">&gt;=</span> <span class="fu">abs</span>(obs))) <span class="sc">|&gt;</span>   <span class="co"># two-sided p-value</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">permutation_p =</span> <span class="fu">fmt_p</span>(permutation_p)) <span class="sc">|&gt;</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -1170,19 +1153,19 @@ NPAR TESTS
 </div>
 <div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Random</span>, <span class="bu">Statistics</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">7</span>)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"data/sim/ch25-twogroups.csv"</span>, DataFrame)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>value, group <span class="op">=</span> d.value, d.group</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> <span class="fu">mean</span>(value[group <span class="op">.==</span> <span class="fl">2</span>]) <span class="op">-</span> <span class="fu">mean</span>(value[group <span class="op">.==</span> <span class="fl">1</span>])</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>perm <span class="op">=</span> [begin</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>          s <span class="op">=</span> <span class="fu">shuffle</span>(group)</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>          <span class="fu">mean</span>(value[s <span class="op">.==</span> <span class="fl">2</span>]) <span class="op">-</span> <span class="fu">mean</span>(value[s <span class="op">.==</span> <span class="fl">1</span>])</span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>        <span class="kw">end</span> for _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5000</span>]</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>obs, <span class="fu">mean</span>(<span class="fu">abs</span>.(perm) <span class="op">.&gt;=</span> <span class="fu">abs</span>(obs))        <span class="co"># two-sided p-value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Random</span>, <span class="bu">Statistics</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">7</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"data/sim/ch25-twogroups.csv"</span>, DataFrame)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>value, group <span class="op">=</span> d.value, d.group</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> <span class="fu">mean</span>(value[group <span class="op">.==</span> <span class="fl">2</span>]) <span class="op">-</span> <span class="fu">mean</span>(value[group <span class="op">.==</span> <span class="fl">1</span>])</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>perm <span class="op">=</span> [begin</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>          s <span class="op">=</span> <span class="fu">shuffle</span>(group)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>          <span class="fu">mean</span>(value[s <span class="op">.==</span> <span class="fl">2</span>]) <span class="op">-</span> <span class="fu">mean</span>(value[s <span class="op">.==</span> <span class="fl">1</span>])</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>        <span class="kw">end</span> for _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5000</span>]</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>obs, <span class="fu">mean</span>(<span class="fu">abs</span>.(perm) <span class="op">.&gt;=</span> <span class="fu">abs</span>(obs))        <span class="co"># two-sided p-value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>TaskLocalRNG()
 (0.44266252119196625, 0.2904)</code></pre>
@@ -1191,20 +1174,21 @@ NPAR TESTS
 </div>
 <div id="tabset-3-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-4-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> pd.read_csv(<span class="st">"data/sim/ch25-twogroups.csv"</span>)</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>value, group <span class="op">=</span> d.value.to_numpy(), d.group.to_numpy()</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> value[group <span class="op">==</span> <span class="dv">2</span>].mean() <span class="op">-</span> value[group <span class="op">==</span> <span class="dv">1</span>].mean()</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>perm <span class="op">=</span> np.array([(<span class="kw">lambda</span> s: value[s <span class="op">==</span> <span class="dv">2</span>].mean() <span class="op">-</span> value[s <span class="op">==</span> <span class="dv">1</span>].mean())</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>                 (rng.permutation(group)) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5000</span>)])</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>obs, (np.<span class="bu">abs</span>(perm) <span class="op">&gt;=</span> <span class="bu">abs</span>(obs)).mean()    <span class="co"># two-sided p-value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> pd.read_csv(<span class="st">"data/sim/ch25-twogroups.csv"</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>value, group <span class="op">=</span> d.value.to_numpy(), d.group.to_numpy()</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> value[group <span class="op">==</span> <span class="dv">2</span>].mean() <span class="op">-</span> value[group <span class="op">==</span> <span class="dv">1</span>].mean()</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>perm <span class="op">=</span> np.array([(<span class="kw">lambda</span> s: value[s <span class="op">==</span> <span class="dv">2</span>].mean() <span class="op">-</span> value[s <span class="op">==</span> <span class="dv">1</span>].mean())</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>                 (rng.permutation(group)) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5000</span>)])</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> (np.<span class="bu">abs</span>(perm) <span class="op">&gt;=</span> <span class="bu">abs</span>(obs)).mean()    <span class="co"># two-sided p-value</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"observed difference = </span><span class="sc">{</span>obs<span class="sc">:.2f}</span><span class="ss">, p = </span><span class="sc">{</span>p<span class="sc">:.3g}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(np.float64(0.44266252119196625), np.float64(0.2828))</code></pre>
+<pre><code>observed difference = 0.44, p = 0.283</code></pre>
 </div>
 </div>
 </div>
@@ -1220,14 +1204,14 @@ NPAR TESTS
 <div class="tab-content">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>jk <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="fu">seq_along</span>(samp), \(i) <span class="fu">mean</span>(samp[<span class="sc">-</span>i]))   <span class="co"># leave-one-out means</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>n  <span class="ot">&lt;-</span> <span class="fu">length</span>(samp)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">jackknife_mean =</span> <span class="fu">mean</span>(jk),</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">jackknife_SE   =</span> <span class="fu">sqrt</span>((n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">mean</span>((jk <span class="sc">-</span> <span class="fu">mean</span>(jk))<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>jk <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="fu">seq_along</span>(samp), \(i) <span class="fu">mean</span>(samp[<span class="sc">-</span>i]))   <span class="co"># leave-one-out means</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>n  <span class="ot">&lt;-</span> <span class="fu">length</span>(samp)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">jackknife_mean =</span> <span class="fu">mean</span>(jk),</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">jackknife_SE   =</span> <span class="fu">sqrt</span>((n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">mean</span>((jk <span class="sc">-</span> <span class="fu">mean</span>(jk))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -1274,29 +1258,30 @@ DESCRIPTIVES VARIABLES=loo_mean /STATISTICS=MEAN STDDEV.</code></pre>
 </div>
 <div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Statistics</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>samp <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"data/sim/ch25-skewed-sample.csv"</span>, DataFrame).samp</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>jk <span class="op">=</span> [<span class="fu">mean</span>(samp[<span class="fu">setdiff</span>(<span class="fl">1</span><span class="op">:</span><span class="kw">end</span>, i)]) for i <span class="kw">in</span> <span class="fu">eachindex</span>(samp)]</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>n  <span class="op">=</span> <span class="fu">length</span>(samp)</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(jk), <span class="fu">sqrt</span>((n <span class="op">-</span> <span class="fl">1</span>) <span class="op">*</span> <span class="fu">mean</span>((jk <span class="op">.-</span> <span class="fu">mean</span>(jk))<span class="op">.^</span><span class="fl">2</span>))   <span class="co"># jackknife mean and SE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Statistics</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>samp <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"data/sim/ch25-skewed-sample.csv"</span>, DataFrame).samp</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>jk <span class="op">=</span> [<span class="fu">mean</span>(samp[<span class="fu">setdiff</span>(<span class="fl">1</span><span class="op">:</span><span class="kw">end</span>, i)]) for i <span class="kw">in</span> <span class="fu">eachindex</span>(samp)]</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>n  <span class="op">=</span> <span class="fu">length</span>(samp)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(jk), <span class="fu">sqrt</span>((n <span class="op">-</span> <span class="fl">1</span>) <span class="op">*</span> <span class="fu">mean</span>((jk <span class="op">.-</span> <span class="fu">mean</span>(jk))<span class="op">.^</span><span class="fl">2</span>))   <span class="co"># jackknife mean and SE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(68.73596177494252, 2.937218575477001)</code></pre>
+<pre><code>(68.73596177494254, 2.9372185754770084)</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-4-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-4-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>samp <span class="op">=</span> pd.read_csv(<span class="st">"data/sim/ch25-skewed-sample.csv"</span>).samp.to_numpy()</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>jk <span class="op">=</span> np.array([np.delete(samp, i).mean() <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(samp.size)])</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> samp.size</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>jk.mean(), np.sqrt((n <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> ((jk <span class="op">-</span> jk.mean())<span class="op">**</span><span class="dv">2</span>).mean())   <span class="co"># mean and SE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>samp <span class="op">=</span> pd.read_csv(<span class="st">"data/sim/ch25-skewed-sample.csv"</span>).samp.to_numpy()</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>jk <span class="op">=</span> np.array([np.delete(samp, i).mean() <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(samp.size)])</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> samp.size</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>se <span class="op">=</span> np.sqrt((n <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> ((jk <span class="op">-</span> jk.mean())<span class="op">**</span><span class="dv">2</span>).mean())</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"jackknife mean = </span><span class="sc">{</span>jk<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, SE = </span><span class="sc">{</span>se<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(np.float64(68.73596177494254), np.float64(2.937218575477016))</code></pre>
+<pre><code>jackknife mean = 68.74, SE = 2.94</code></pre>
 </div>
 </div>
 </div>
@@ -1326,17 +1311,17 @@ DESCRIPTIVES VARIABLES=loo_mean /STATISTICS=MEAN STDDEV.</code></pre>
 <div class="tab-content">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">19</span>, <span class="at">mean =</span> <span class="dv">100</span>, <span class="at">sd =</span> <span class="dv">10</span>), <span class="dv">250</span>)        <span class="co"># 19 good values + 1 gross outlier</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">mean      =</span> <span class="fu">mean</span>(z),</span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">median    =</span> <span class="fu">median</span>(z),</span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">trimmed10 =</span> <span class="fu">mean</span>(z, <span class="at">trim =</span> <span class="fl">0.10</span>),   <span class="co"># drop the extreme 10% in each tail</span></span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">SD        =</span> <span class="fu">sd</span>(z),</span>
-<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">MAD       =</span> <span class="fu">mad</span>(z)                  <span class="co"># median absolute deviation</span></span>
-<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">19</span>, <span class="at">mean =</span> <span class="dv">100</span>, <span class="at">sd =</span> <span class="dv">10</span>), <span class="dv">250</span>)        <span class="co"># 19 good values + 1 gross outlier</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">mean      =</span> <span class="fu">mean</span>(z),</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">median    =</span> <span class="fu">median</span>(z),</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">trimmed10 =</span> <span class="fu">mean</span>(z, <span class="at">trim =</span> <span class="fl">0.10</span>),   <span class="co"># drop the extreme 10% in each tail</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">SD        =</span> <span class="fu">sd</span>(z),</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">MAD       =</span> <span class="fu">mad</span>(z)                  <span class="co"># median absolute deviation</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -1416,25 +1401,27 @@ EXAMINE VARIABLES=z /STATISTICS=DESCRIPTIVES.</code></pre>
 </div>
 <div id="tabset-5-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-3-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Statistics</span>, <span class="bu">StatsBase</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"data/sim/ch25-outlier.csv"</span>, DataFrame).z</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(z), <span class="fu">median</span>(z), <span class="fu">mean</span>(<span class="fu">trim</span>(z, prop <span class="op">=</span> <span class="fl">0.10</span>)), <span class="fu">std</span>(z), <span class="fu">mad</span>(z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Statistics</span>, <span class="bu">StatsBase</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> CSV.<span class="fu">read</span>(<span class="st">"data/sim/ch25-outlier.csv"</span>, DataFrame).z</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(z), <span class="fu">median</span>(z), <span class="fu">mean</span>(<span class="fu">trim</span>(z, prop <span class="op">=</span> <span class="fl">0.10</span>)), <span class="fu">std</span>(z), <span class="fu">mad</span>(z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(109.1082881009575, 103.59675504113396, 102.91976493710295, 34.383877841459, 9.260515800859029)</code></pre>
+<pre><code>(109.10828810095748, 103.59675504113396, 102.91976493710295, 34.383877841459004, 9.260515800859029)</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-5-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-4-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> pd.read_csv(<span class="st">"data/sim/ch25-outlier.csv"</span>).z.to_numpy()</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>(z.mean(), np.median(z), stats.trim_mean(z, <span class="fl">0.10</span>),</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a> z.std(ddof<span class="op">=</span><span class="dv">1</span>), stats.median_abs_deviation(z, scale<span class="op">=</span><span class="st">"normal"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> pd.read_csv(<span class="st">"data/sim/ch25-outlier.csv"</span>).z.to_numpy()</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"mean = </span><span class="sc">{</span>z<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, median = </span><span class="sc">{</span>np<span class="sc">.</span>median(z)<span class="sc">:.2f}</span><span class="ss">, "</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"10% trimmed mean = </span><span class="sc">{</span>stats<span class="sc">.</span>trim_mean(z, <span class="fl">0.10</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"sd = </span><span class="sc">{</span>z<span class="sc">.</span>std(ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.2f}</span><span class="ss">, MAD = </span><span class="sc">{</span>stats<span class="sc">.</span>median_abs_deviation(z, scale<span class="op">=</span><span class="st">'normal'</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(np.float64(109.1082881009575), np.float64(103.59675504113396), np.float64(102.91976493710295), np.float64(34.383877841459), np.float64(9.26051580085904))</code></pre>
+<pre><code>mean = 109.11, median = 103.60, 10% trimmed mean = 102.92
+sd = 34.38, MAD = 9.26</code></pre>
 </div>
 </div>
 </div>
@@ -1448,12 +1435,12 @@ EXAMINE VARIABLES=z /STATISTICS=DESCRIPTIVES.</code></pre>
 <li><strong>M-estimators</strong> (Huber, Tukey bisquare) - down-weight, rather than discard, extreme points, via iteratively reweighted least squares. These are the robust-regression workhorses.</li>
 </ul>
 <p>For real robust modeling in R, reach for maintained tools - <code>MASS::rlm()</code> for robust regression, and Rand Wilcox’s <strong><code>WRS2</code></strong> package for robust group comparisons (trimmed-means tests, robust ANOVA). The idioms look like this:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rlm</span>(happy <span class="sc">~</span> dogness, <span class="at">data =</span> d)          <span class="co"># robust regression (Huber M-estimator)</span></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WRS2)</span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="fu">yuen</span>(happy <span class="sc">~</span> group, <span class="at">data =</span> d)           <span class="co"># robust two-group test on trimmed means</span></span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="fu">t1way</span>(happy <span class="sc">~</span> group, <span class="at">data =</span> d)          <span class="co"># robust one-way "ANOVA"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rlm</span>(happy <span class="sc">~</span> dogness, <span class="at">data =</span> d)          <span class="co"># robust regression (Huber M-estimator)</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(WRS2)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="fu">yuen</span>(happy <span class="sc">~</span> group, <span class="at">data =</span> d)           <span class="co"># robust two-group test on trimmed means</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="fu">t1way</span>(happy <span class="sc">~</span> group, <span class="at">data =</span> d)          <span class="co"># robust one-way "ANOVA"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1481,14 +1468,14 @@ EXAMINE VARIABLES=z /STATISTICS=DESCRIPTIVES.</code></pre>
 <div class="tab-content">
 <div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">power =</span> <span class="fl">0.99</span>,   <span class="co"># P(significant | H true)  -- a very high-powered study</span></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.01</span>,   <span class="co"># P(significant | H false) -- a strict false-positive rate</span></span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">prior =</span> <span class="fl">0.02</span>    <span class="co"># P(H true): your idea is ~1 of 50 plausible hypotheses</span></span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">posterior =</span>                                        <span class="co"># Bayes' rule</span></span>
-<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>    (power <span class="sc">*</span> prior) <span class="sc">/</span> (power <span class="sc">*</span> prior <span class="sc">+</span> alpha <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> prior))) <span class="sc">|&gt;</span></span>
-<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">power =</span> <span class="fl">0.99</span>,   <span class="co"># P(significant | H true)  -- a very high-powered study</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha =</span> <span class="fl">0.01</span>,   <span class="co"># P(significant | H false) -- a strict false-positive rate</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">prior =</span> <span class="fl">0.02</span>    <span class="co"># P(H true): your idea is ~1 of 50 plausible hypotheses</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">posterior =</span>                                        <span class="co"># Bayes' rule</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>    (power <span class="sc">*</span> prior) <span class="sc">/</span> (power <span class="sc">*</span> prior <span class="sc">+</span> alpha <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> prior))) <span class="sc">|&gt;</span></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -1537,16 +1524,24 @@ LIST VARIABLES=power alpha prior posterior.</code></pre>
 </div>
 <div id="tabset-6-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-3-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>power, alpha, prior <span class="op">=</span> <span class="fl">0.99</span>, <span class="fl">0.01</span>, <span class="fl">0.02</span>   <span class="co"># very high power, strict alpha, rare idea</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>posterior <span class="op">=</span> (power <span class="op">*</span> prior) <span class="op">/</span> (power <span class="op">*</span> prior <span class="op">+</span> alpha <span class="op">*</span> (<span class="fl">1</span> <span class="op">-</span> prior))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>power, alpha, prior <span class="op">=</span> <span class="fl">0.99</span>, <span class="fl">0.01</span>, <span class="fl">0.02</span>   <span class="co"># very high power, strict alpha, rare idea</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>posterior <span class="op">=</span> (power <span class="op">*</span> prior) <span class="op">/</span> (power <span class="op">*</span> prior <span class="op">+</span> alpha <span class="op">*</span> (<span class="fl">1</span> <span class="op">-</span> prior))</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(posterior; digits <span class="op">=</span> <span class="fl">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.67</code></pre>
+</div>
 </div>
 </div>
 <div id="tabset-6-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-4-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>power, alpha, prior <span class="op">=</span> <span class="fl">0.99</span>, <span class="fl">0.01</span>, <span class="fl">0.02</span>   <span class="co"># very high power, strict alpha, rare idea</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>posterior <span class="op">=</span> (power <span class="op">*</span> prior) <span class="op">/</span> (power <span class="op">*</span> prior <span class="op">+</span> alpha <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> prior))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>posterior <span class="op">=</span> (power <span class="op">*</span> prior) <span class="op">/</span> (power <span class="op">*</span> prior <span class="op">+</span> alpha <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> prior))</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(posterior, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.67</code></pre>
+</div>
 </div>
 </div>
 </div>
@@ -1557,11 +1552,11 @@ LIST VARIABLES=power alpha prior posterior.</code></pre>
 <div class="tab-content">
 <div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># modest power, ordinary screening, a rarer idea</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">power =</span> <span class="fl">0.95</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>, <span class="at">prior =</span> <span class="fl">0.01</span>) <span class="sc">|&gt;</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">posterior =</span></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    (power <span class="sc">*</span> prior) <span class="sc">/</span> (power <span class="sc">*</span> prior <span class="sc">+</span> alpha <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> prior))) <span class="sc">|&gt;</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># modest power, ordinary screening, a rarer idea</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">power =</span> <span class="fl">0.95</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>, <span class="at">prior =</span> <span class="fl">0.01</span>) <span class="sc">|&gt;</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">posterior =</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    (power <span class="sc">*</span> prior) <span class="sc">/</span> (power <span class="sc">*</span> prior <span class="sc">+</span> alpha <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> prior))) <span class="sc">|&gt;</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
@@ -1609,19 +1604,19 @@ LIST VARIABLES=posterior.</code></pre>
 </div>
 <div id="tabset-7-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-3-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>power, alpha, prior <span class="op">=</span> <span class="fl">0.95</span>, <span class="fl">0.05</span>, <span class="fl">0.01</span></span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>(power <span class="op">*</span> prior) <span class="op">/</span> (power <span class="op">*</span> prior <span class="op">+</span> alpha <span class="op">*</span> (<span class="fl">1</span> <span class="op">-</span> prior))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>power, alpha, prior <span class="op">=</span> <span class="fl">0.95</span>, <span class="fl">0.05</span>, <span class="fl">0.01</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>((power <span class="op">*</span> prior) <span class="op">/</span> (power <span class="op">*</span> prior <span class="op">+</span> alpha <span class="op">*</span> (<span class="fl">1</span> <span class="op">-</span> prior)); digits <span class="op">=</span> <span class="fl">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.16101694915254236</code></pre>
+<pre><code>0.16</code></pre>
 </div>
 </div>
 </div>
 <div id="tabset-7-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-4-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>power, alpha, prior <span class="op">=</span> <span class="fl">0.95</span>, <span class="fl">0.05</span>, <span class="fl">0.01</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>(power <span class="op">*</span> prior) <span class="op">/</span> (power <span class="op">*</span> prior <span class="op">+</span> alpha <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> prior))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>power, alpha, prior <span class="op">=</span> <span class="fl">0.95</span>, <span class="fl">0.05</span>, <span class="fl">0.01</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>((power <span class="op">*</span> prior) <span class="op">/</span> (power <span class="op">*</span> prior <span class="op">+</span> alpha <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> prior)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.16101694915254236</code></pre>
+<pre><code>0.16</code></pre>
 </div>
 </div>
 </div>
@@ -1637,18 +1632,18 @@ LIST VARIABLES=posterior.</code></pre>
 <div class="tab-content">
 <div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>posterior <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">theta =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">1000</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">prior =</span> <span class="fu">dbeta</span>(theta, <span class="dv">2</span>, <span class="dv">2</span>),                 <span class="co"># weakly informative, centered at 0.5</span></span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">like  =</span> <span class="fu">dbinom</span>(<span class="dv">6</span>, <span class="at">size =</span> <span class="dv">9</span>, <span class="at">prob =</span> theta),  <span class="co"># data: 6 successes in 9 trials</span></span>
-<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">post  =</span> like <span class="sc">*</span> prior,</span>
-<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">post  =</span> post <span class="sc">/</span> <span class="fu">sum</span>(post)                    <span class="co"># normalize to a proper distribution</span></span>
-<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(posterior, <span class="fu">aes</span>(<span class="at">x =</span> theta, <span class="at">y =</span> post)) <span class="sc">+</span></span>
-<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"blue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(theta <span class="sc">~</span> <span class="st">"(the proportion)"</span>), <span class="at">y =</span> <span class="st">"posterior density"</span>) <span class="sc">+</span></span>
-<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_book</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>posterior <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">theta =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">1000</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">prior =</span> <span class="fu">dbeta</span>(theta, <span class="dv">2</span>, <span class="dv">2</span>),                 <span class="co"># weakly informative, centered at 0.5</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">like  =</span> <span class="fu">dbinom</span>(<span class="dv">6</span>, <span class="at">size =</span> <span class="dv">9</span>, <span class="at">prob =</span> theta),  <span class="co"># data: 6 successes in 9 trials</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">post  =</span> like <span class="sc">*</span> prior,</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">post  =</span> post <span class="sc">/</span> <span class="fu">sum</span>(post)                    <span class="co"># normalize to a proper distribution</span></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(posterior, <span class="fu">aes</span>(<span class="at">x =</span> theta, <span class="at">y =</span> post)) <span class="sc">+</span></span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"blue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(theta <span class="sc">~</span> <span class="st">"(the proportion)"</span>), <span class="at">y =</span> <span class="st">"posterior density"</span>) <span class="sc">+</span></span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_book</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-posterior" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1694,14 +1689,14 @@ GRAPH /LINE(SIMPLE) = VALUE(post) BY theta.
 </div>
 <div id="tabset-8-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-3-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Distributions</span>, <span class="bu">Plots</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> <span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">1</span>, length <span class="op">=</span> <span class="fl">1000</span>)</span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>prior <span class="op">=</span> <span class="fu">pdf</span>.(<span class="fu">Beta</span>(<span class="fl">2</span>, <span class="fl">2</span>), theta)                   <span class="co"># weakly informative</span></span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>like  <span class="op">=</span> [<span class="fu">pdf</span>(<span class="fu">Binomial</span>(<span class="fl">9</span>, t), <span class="fl">6</span>) for t <span class="kw">in</span> theta]   <span class="co"># data: 6 successes in 9 trials</span></span>
-<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>post  <span class="op">=</span> like <span class="op">.*</span> prior; post <span class="op">./=</span> <span class="fu">sum</span>(post)</span>
-<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(theta, post, linewidth <span class="op">=</span> <span class="fl">2</span>, legend <span class="op">=</span> <span class="cn">false</span>,</span>
-<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>     xlabel <span class="op">=</span> <span class="st">"theta (the proportion)"</span>, ylabel <span class="op">=</span> <span class="st">"posterior density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Distributions</span>, <span class="bu">Plots</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> <span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">1</span>, length <span class="op">=</span> <span class="fl">1000</span>)</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>prior <span class="op">=</span> <span class="fu">pdf</span>.(<span class="fu">Beta</span>(<span class="fl">2</span>, <span class="fl">2</span>), theta)                   <span class="co"># weakly informative</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>like  <span class="op">=</span> [<span class="fu">pdf</span>(<span class="fu">Binomial</span>(<span class="fl">9</span>, t), <span class="fl">6</span>) for t <span class="kw">in</span> theta]   <span class="co"># data: 6 successes in 9 trials</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>post  <span class="op">=</span> like <span class="op">.*</span> prior; post <span class="op">./=</span> <span class="fu">sum</span>(post)</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(theta, post, linewidth <span class="op">=</span> <span class="fl">2</span>, legend <span class="op">=</span> <span class="cn">false</span>,</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>     xlabel <span class="op">=</span> <span class="st">"theta (the proportion)"</span>, ylabel <span class="op">=</span> <span class="st">"posterior density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>1000-element Vector{Float64}:
  0.0
@@ -2710,23 +2705,18 @@ GRAPH /LINE(SIMPLE) = VALUE(post) BY theta.
 </div>
 <div id="tabset-8-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-4-tab">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> beta, binom</span>
-<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1000</span>)</span>
-<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>prior <span class="op">=</span> beta.pdf(theta, <span class="dv">2</span>, <span class="dv">2</span>)                <span class="co"># weakly informative</span></span>
-<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>like  <span class="op">=</span> binom.pmf(<span class="dv">6</span>, <span class="dv">9</span>, theta)               <span class="co"># data: 6 successes in 9 trials</span></span>
-<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>post  <span class="op">=</span> like <span class="op">*</span> prior<span class="op">;</span> post <span class="op">/=</span> post.<span class="bu">sum</span>()</span>
-<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>plt.plot(theta, post, color<span class="op">=</span><span class="st">"blue"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs"> </span><span class="kw">(</span><span class="vs">the proportion</span><span class="kw">)</span><span class="vs">"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"posterior density"</span>)</span>
-<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[&lt;matplotlib.lines.Line2D object at 0x7cb5a8ab06e0&gt;]
-Text(0.5, 0, '$\\theta$ (the proportion)')
-Text(0, 0.5, 'posterior density')</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> beta, binom</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1000</span>)</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>prior <span class="op">=</span> beta.pdf(theta, <span class="dv">2</span>, <span class="dv">2</span>)                <span class="co"># weakly informative</span></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>like  <span class="op">=</span> binom.pmf(<span class="dv">6</span>, <span class="dv">9</span>, theta)               <span class="co"># data: 6 successes in 9 trials</span></span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>post  <span class="op">=</span> like <span class="op">*</span> prior<span class="op">;</span> post <span class="op">/=</span> post.<span class="bu">sum</span>()</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>plt.plot(theta, post, color<span class="op">=</span><span class="st">"blue"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs"> </span><span class="kw">(</span><span class="vs">the proportion</span><span class="kw">)</span><span class="vs">"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"posterior density"</span>)</span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><img src="_figs/20-beyond-unnamed-chunk-30-python.png" class="img-fluid"></p>
 </div>
 </div>
@@ -3829,7 +3819,7 @@ DESCRIPTIVES VARIABLES=theta /STATISTICS=MINIMUM MAXIMUM.</code></pre>
  6.279071350195432e-11
  3.9520562400829586e-12
  0.0
-(0.6149132032032032, 0.3483483483483483, 0.8488488488488488)</code></pre>
+(0.6149268668668669, 0.3483483483483483, 0.8478478478478478)</code></pre>
 </div>
 </div>
 </div>
@@ -3843,11 +3833,12 @@ DESCRIPTIVES VARIABLES=theta /STATISTICS=MINIMUM MAXIMUM.</code></pre>
 <span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>like  <span class="op">=</span> binom.pmf(<span class="dv">6</span>, <span class="dv">9</span>, theta)</span>
 <span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>post  <span class="op">=</span> like <span class="op">*</span> prior<span class="op">;</span> post <span class="op">/=</span> post.<span class="bu">sum</span>()</span>
 <span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()</span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
 <span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>draws <span class="op">=</span> rng.choice(theta, <span class="dv">100_000</span>, p<span class="op">=</span>post)</span>
-<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>draws.mean(), <span class="op">*</span>np.quantile(draws, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> np.quantile(draws, [<span class="fl">0.025</span>, <span class="fl">0.975</span>])</span>
+<span id="cb59-12"><a href="#cb59-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"posterior mean = </span><span class="sc">{</span>draws<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, 95% credible interval = [</span><span class="sc">{</span>lo<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>hi<span class="sc">:.2f}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(np.float64(0.614715065065065), np.float64(0.3483483483483483), np.float64(0.8478478478478478))</code></pre>
+<pre><code>posterior mean = 0.61, 95% credible interval = [0.35, 0.85]</code></pre>
 </div>
 </div>
 </div>
@@ -4933,7 +4924,7 @@ DESCRIPTIVES VARIABLES=post /STATISTICS=SUM.</code></pre>
  6.279071350195432e-11
  3.9520562400829586e-12
  0.0
-0.19325</code></pre>
+0.19555</code></pre>
 </div>
 </div>
 </div>
@@ -4944,13 +4935,13 @@ DESCRIPTIVES VARIABLES=post /STATISTICS=SUM.</code></pre>
 <span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1000</span>)</span>
 <span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>post <span class="op">=</span> binom.pmf(<span class="dv">6</span>, <span class="dv">9</span>, theta) <span class="op">*</span> beta.pdf(theta, <span class="dv">2</span>, <span class="dv">2</span>)<span class="op">;</span> post <span class="op">/=</span> post.<span class="bu">sum</span>()</span>
-<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
 <span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>draws <span class="op">=</span> rng.choice(theta, <span class="dv">100_000</span>, p<span class="op">=</span>post)</span>
 <span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a>rope_lo, rope_hi <span class="op">=</span> <span class="fl">0.45</span>, <span class="fl">0.55</span>        <span class="co"># "practically a fair coin"</span></span>
-<span id="cb66-10"><a href="#cb66-10" aria-hidden="true" tabindex="-1"></a>((draws <span class="op">&gt;</span> rope_lo) <span class="op">&amp;</span> (draws <span class="op">&lt;</span> rope_hi)).mean()   <span class="co"># probability inside the ROPE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb66-10"><a href="#cb66-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(((draws <span class="op">&gt;</span> rope_lo) <span class="op">&amp;</span> (draws <span class="op">&lt;</span> rope_hi)).mean(), <span class="dv">2</span>))   <span class="co"># probability inside the ROPE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>np.float64(0.19375)</code></pre>
+<pre><code>0.2</code></pre>
 </div>
 </div>
 </div>

@@ -105,9 +105,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-9c3a1e1c6575ec7941e65798f543bd82.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-3bb05aa0c057fc06927df7ad034ef472.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-bc58977e0567f650048d878c4a7a83e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-73580860b672d239471ea850d19a6832.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-0ee5774c3019bca824a5692878fce634.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-73580860b672d239471ea850d19a6832.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1078,19 +1078,19 @@ SELECT IF (total = 15).
 LIST VARIABLES=s1 TO s21 /CASES=2.</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>                                  Data List
-+----+----+----+----+----+----+---+----+---+----+----+---+----+---+----+----+
-| s1 | s2 | s3 | s4 | s5 | s6 | s7| s8 | s9| s10| s11|s12| s13|s14| s15| s16|
-+----+----+----+----+----+----+---+----+---+----+----+---+----+---+----+----+
-|2.00|1.00| .00|1.00|1.00|1.00|.00|1.00|.00|3.00| .00|.00| .00|.00| .00|1.00|
-|3.00|2.00|2.00| .00|2.00| .00|.00|1.00|.00|2.00|1.00|.00|1.00|.00|1.00| .00|
-+----+----+----+----+----+----+---+----+---+----+----+---+----+---+----+----+
++----+----+----+----+----+----+---+----+----+----+----+---+---+----+----+---+
+| s1 | s2 | s3 | s4 | s5 | s6 | s7| s8 | s9 | s10| s11|s12|s13| s14| s15|s16|
++----+----+----+----+----+----+---+----+----+----+----+---+---+----+----+---+
+|3.00|1.00|1.00| .00|1.00| .00|.00|2.00|2.00|1.00| .00|.00|.00|2.00|1.00|.00|
+|2.00|2.00|2.00|1.00|2.00|1.00|.00|1.00|2.00| .00|1.00|.00|.00| .00|1.00|.00|
++----+----+----+----+----+----+---+----+----+----+----+---+---+----+----+---+
 
-+----+----+----+----+---+
-| s17| s18| s19| s20|s21|
-+----+----+----+----+---+
-|1.00|1.00|1.00|1.00|.00|
-| .00| .00| .00| .00|.00|
-+----+----+----+----+---+</code></pre>
++----+---+---+---+---+
+| s17|s18|s19|s20|s21|
++----+---+---+---+---+
+|1.00|.00|.00|.00|.00|
+| .00|.00|.00|.00|.00|
++----+---+---+---+---+</code></pre>
 </div>
 </div>
 </div>
@@ -1411,9 +1411,10 @@ FREQUENCIES VARIABLES=n_sharing.</code></pre>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>key <span class="op">=</span> bdi.astype(<span class="bu">str</span>).agg(<span class="st">"-"</span>.join, axis<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(bdi), key.nunique(), <span class="dv">100</span> <span class="op">*</span> (key.<span class="bu">map</span>(key.value_counts()) <span class="op">==</span> <span class="dv">1</span>).mean()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>pct_unique <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> (key.<span class="bu">map</span>(key.value_counts()) <span class="op">==</span> <span class="dv">1</span>).mean()</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(bdi)<span class="sc">}</span><span class="ss"> people, </span><span class="sc">{</span>key<span class="sc">.</span>nunique()<span class="sc">}</span><span class="ss"> distinct patterns, </span><span class="sc">{</span>pct_unique<span class="sc">:.2f}</span><span class="ss">% unique"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>(1200, 973, np.float64(74.83333333333333))</code></pre>
+<pre><code>1200 people, 973 distinct patterns, 74.83% unique</code></pre>
 </div>
 </div>
 </div>
