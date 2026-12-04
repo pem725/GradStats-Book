@@ -861,9 +861,9 @@ CORRELATIONS /VARIABLES=score studied.</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/sim/ch13-study.csv"</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>df.score.corr(df.studied)      <span class="co"># point-biserial: just Pearson r!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(<span class="bu">float</span>(df.score.corr(df.studied)), <span class="dv">2</span>)  <span class="co"># point-biserial: just Pearson r!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>np.float64(0.5370145073323761)</code></pre>
+<pre><code>0.54</code></pre>
 </div>
 </div>
 </div>
@@ -1091,14 +1091,16 @@ studied       6.76848     1.53464   4.41    &lt;1e-04    3.68288    9.85409
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># (a) test the point-biserial correlation</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>stats.pearsonr(df.score, df.studied)</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) the classic two-sample t-test (pooled variance)</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>stats.ttest_ind(df.score[df.studied <span class="op">==</span> <span class="dv">0</span>], df.score[df.studied <span class="op">==</span> <span class="dv">1</span>])</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># (c) regression with the 0/1 predictor</span></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(smf.ols(<span class="st">"score ~ studied"</span>, data<span class="op">=</span>df).fit().summary(slim<span class="op">=</span><span class="va">True</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> stats.pearsonr(df.score, df.studied)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"r = </span><span class="sc">{</span>res<span class="sc">.</span>statistic<span class="sc">:.2f}</span><span class="ss">, p = </span><span class="sc">{</span>res<span class="sc">.</span>pvalue<span class="sc">:.3g}</span><span class="ss">"</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) the classic two-sample t-test (pooled variance)</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> stats.ttest_ind(df.score[df.studied <span class="op">==</span> <span class="dv">0</span>], df.score[df.studied <span class="op">==</span> <span class="dv">1</span>])</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"t = </span><span class="sc">{</span>res<span class="sc">.</span>statistic<span class="sc">:.2f}</span><span class="ss">, df = </span><span class="sc">{</span>res<span class="sc">.</span>df<span class="sc">:.2f}</span><span class="ss">, p = </span><span class="sc">{</span>res<span class="sc">.</span>pvalue<span class="sc">:.3g}</span><span class="ss">"</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co"># (c) regression with the 0/1 predictor</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(smf.ols(<span class="st">"score ~ studied"</span>, data<span class="op">=</span>df).fit().summary(slim<span class="op">=</span><span class="va">True</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>PearsonRResult(statistic=np.float64(0.537014507332376), pvalue=np.float64(5.802483428097993e-05))
-TtestResult(statistic=np.float64(-4.410460756217154), pvalue=np.float64(5.802483428097736e-05), df=np.float64(48.0))
+<pre><code>r = 0.54, p = 5.8e-05
+t = -4.41, df = 48.00, p = 5.8e-05
                             OLS Regression Results                            
 ==============================================================================
 Dep. Variable:                  score   R-squared:                       0.288
