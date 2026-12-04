@@ -112,7 +112,9 @@ samp = pd.read_csv("data/sim/ch25-skewed-sample.csv").samp.to_numpy()
 boot_means = np.array([rng.choice(samp, samp.size, replace=True).mean()
                        for _ in range(2000)])
 
-samp.mean(), boot_means.std(ddof=1), *np.quantile(boot_means, [0.025, 0.975])
+lo, hi = np.quantile(boot_means, [0.025, 0.975])
+print(f"mean = {samp.mean():.2f}, bootstrap SE = {boot_means.std(ddof=1):.2f}, "
+      f"95% interval = [{lo:.2f}, {hi:.2f}]")
 ```
 :::
 
@@ -246,7 +248,8 @@ obs = value[group == 2].mean() - value[group == 1].mean()
 perm = np.array([(lambda s: value[s == 2].mean() - value[s == 1].mean())
                  (rng.permutation(group)) for _ in range(5000)])
 
-obs, (np.abs(perm) >= abs(obs)).mean()    # two-sided p-value
+p = (np.abs(perm) >= abs(obs)).mean()    # two-sided p-value
+print(f"observed difference = {obs:.2f}, p = {p:.3g}")
 ```
 :::
 
@@ -299,7 +302,8 @@ samp = pd.read_csv("data/sim/ch25-skewed-sample.csv").samp.to_numpy()
 jk = np.array([np.delete(samp, i).mean() for i in range(samp.size)])
 n = samp.size
 
-jk.mean(), np.sqrt((n - 1) * ((jk - jk.mean())**2).mean())   # mean and SE
+se = np.sqrt((n - 1) * ((jk - jk.mean())**2).mean())
+print(f"jackknife mean = {jk.mean():.2f}, SE = {se:.2f}")
 ```
 :::
 
@@ -350,8 +354,9 @@ import numpy as np, pandas as pd
 from scipy import stats
 z = pd.read_csv("data/sim/ch25-outlier.csv").z.to_numpy()
 
-(z.mean(), np.median(z), stats.trim_mean(z, 0.10),
- z.std(ddof=1), stats.median_abs_deviation(z, scale="normal"))
+print(f"mean = {z.mean():.2f}, median = {np.median(z):.2f}, "
+      f"10% trimmed mean = {stats.trim_mean(z, 0.10):.2f}")
+print(f"sd = {z.std(ddof=1):.2f}, MAD = {stats.median_abs_deviation(z, scale='normal'):.2f}")
 ```
 :::
 
@@ -420,12 +425,14 @@ LIST VARIABLES=power alpha prior posterior.
 power, alpha, prior = 0.99, 0.01, 0.02   # very high power, strict alpha, rare idea
 
 posterior = (power * prior) / (power * prior + alpha * (1 - prior))
+round(posterior; digits = 2)
 ```
 ### Python
 ```{python}
 power, alpha, prior = 0.99, 0.01, 0.02   # very high power, strict alpha, rare idea
 
 posterior = (power * prior) / (power * prior + alpha * (1 - prior))
+round(posterior, 2)
 ```
 :::
 
@@ -455,12 +462,12 @@ LIST VARIABLES=posterior.
 ### Julia
 ```{julia}
 power, alpha, prior = 0.95, 0.05, 0.01
-(power * prior) / (power * prior + alpha * (1 - prior))
+round((power * prior) / (power * prior + alpha * (1 - prior)); digits = 2)
 ```
 ### Python
 ```{python}
 power, alpha, prior = 0.95, 0.05, 0.01
-(power * prior) / (power * prior + alpha * (1 - prior))
+round((power * prior) / (power * prior + alpha * (1 - prior)), 2)
 ```
 :::
 
@@ -615,9 +622,10 @@ prior = beta.pdf(theta, 2, 2)
 like  = binom.pmf(6, 9, theta)
 post  = like * prior; post /= post.sum()
 
-rng = np.random.default_rng()
+rng = np.random.default_rng(2026)
 draws = rng.choice(theta, 100_000, p=post)
-draws.mean(), *np.quantile(draws, [0.025, 0.975])
+lo, hi = np.quantile(draws, [0.025, 0.975])
+print(f"posterior mean = {draws.mean():.2f}, 95% credible interval = [{lo:.2f}, {hi:.2f}]")
 ```
 :::
 
@@ -678,11 +686,11 @@ from scipy.stats import beta, binom
 
 theta = np.linspace(0, 1, 1000)
 post = binom.pmf(6, 9, theta) * beta.pdf(theta, 2, 2); post /= post.sum()
-rng = np.random.default_rng()
+rng = np.random.default_rng(2026)
 draws = rng.choice(theta, 100_000, p=post)
 
 rope_lo, rope_hi = 0.45, 0.55        # "practically a fair coin"
-((draws > rope_lo) & (draws < rope_hi)).mean()   # probability inside the ROPE
+print(round(((draws > rope_lo) & (draws < rope_hi)).mean(), 2))   # probability inside the ROPE
 ```
 :::
 

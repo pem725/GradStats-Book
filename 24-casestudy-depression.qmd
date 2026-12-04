@@ -306,7 +306,8 @@ bdi = pd.read_csv("data/sim/ch27-bdi.csv")
 
 key = bdi.astype(str).agg("-".join, axis=1)
 
-len(bdi), key.nunique(), 100 * (key.map(key.value_counts()) == 1).mean()
+pct_unique = 100 * (key.map(key.value_counts()) == 1).mean()
+print(f"{len(bdi)} people, {key.nunique()} distinct patterns, {pct_unique:.2f}% unique")
 ```
 :::
 

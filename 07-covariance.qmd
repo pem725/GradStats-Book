@@ -65,7 +65,7 @@ cov(df.study, df.grade)
 import pandas as pd
 df = pd.read_csv("data/sim/ch06-study.csv")
 
-df.study.cov(df.grade)
+print(round(df.study.cov(df.grade), 2))
 ```
 :::
 
@@ -125,7 +125,7 @@ cor(df.study, df.grade)
 import pandas as pd
 df = pd.read_csv("data/sim/ch06-study.csv")
 
-df.study.corr(df.grade)
+print(round(df.study.corr(df.grade), 2))
 ```
 :::
 
@@ -281,7 +281,7 @@ df = pd.read_csv("data/sim/ch06-study.csv")
 
 import statsmodels.formula.api as smf
 b_from_cov = df.study.cov(df.grade) / df.study.var()
-smf.ols("grade ~ study", data=df).fit().params
+smf.ols("grade ~ study", data=df).fit().params.round(2)
 ```
 :::
 

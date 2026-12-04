@@ -75,9 +75,9 @@ import numpy as np, pandas as pd
 import statsmodels.formula.api as smf
 fork = pd.read_csv("data/sim/ch24-fork.csv")
 
-fork.X.corr(fork.Y)                       # spurious association
-np.corrcoef(smf.ols("X ~ Z", fork).fit().resid,
-            smf.ols("Y ~ Z", fork).fit().resid)[0, 1]   # control Z: it vanishes
+print(round(fork.X.corr(fork.Y), 2))                       # spurious association
+print(round(np.corrcoef(smf.ols("X ~ Z", fork).fit().resid,
+                        smf.ols("Y ~ Z", fork).fit().resid)[0, 1], 2))   # control Z: it vanishes
 ```
 :::
 
@@ -127,9 +127,9 @@ import numpy as np, pandas as pd
 import statsmodels.formula.api as smf
 pipe = pd.read_csv("data/sim/ch24-pipe.csv")
 
-pipe.X.corr(pipe.Y)                       # the real, total effect
-np.corrcoef(smf.ols("X ~ M", pipe).fit().resid,
-            smf.ols("Y ~ M", pipe).fit().resid)[0, 1]   # control M: effect blocked
+print(round(pipe.X.corr(pipe.Y), 2))                       # the real, total effect
+print(round(np.corrcoef(smf.ols("X ~ M", pipe).fit().resid,
+                        smf.ols("Y ~ M", pipe).fit().resid)[0, 1], 2))   # control M: effect blocked
 ```
 :::
 
@@ -179,9 +179,9 @@ import numpy as np, pandas as pd
 import statsmodels.formula.api as smf
 collider = pd.read_csv("data/sim/ch24-collider.csv")
 
-collider.X.corr(collider.Y)                       # correctly ~ 0
-np.corrcoef(smf.ols("X ~ Z", collider).fit().resid,
-            smf.ols("Y ~ Z", collider).fit().resid)[0, 1]   # control Z: spurious!
+print(round(collider.X.corr(collider.Y), 2))                       # correctly ~ 0
+print(round(np.corrcoef(smf.ols("X ~ Z", collider).fit().resid,
+                        smf.ols("Y ~ Z", collider).fit().resid)[0, 1], 2))   # control Z: spurious!
 ```
 :::
 

@@ -73,7 +73,7 @@ import statsmodels.formula.api as smf
 df = pd.read_csv("data/sim/ch18-pets.csv")
 df["pet"] = pd.Categorical(df.pet, categories=["cat","fish","pig","dog"])
 
-df.groupby("pet", observed=True)["happy"].mean()
+df.groupby("pet", observed=True)["happy"].mean().round(3)
 ```
 :::
 
@@ -609,7 +609,7 @@ d3 = pd.read_csv("data/mod3data.csv")
 d3["grp"] = pd.Categorical(d3.f3.map({2:"A", 3:"B", 4:"C", 5:"D"}),
                            categories=["A","B","C","D"])
 
-d3.groupby("grp", observed=True)["y1"].agg(["mean", "size"])
+d3.groupby("grp", observed=True)["y1"].agg(["mean", "size"]).round(3)
 ```
 :::
 
@@ -727,7 +727,7 @@ d3["grp"] = pd.Categorical(d3.f3.map({2:"A", 3:"B", 4:"C", 5:"D"}),
                            categories=["A","B","C","D"])
 
 m_real_eff = smf.ols("y1 ~ C(grp, Sum)", data=d3).fit()
-m_real_eff.params.iloc[0]      # intercept = unweighted mean of the four means
+print(round(m_real_eff.params.iloc[0], 3))  # intercept = unweighted mean of the four means
 ```
 :::
 

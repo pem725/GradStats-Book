@@ -497,6 +497,19 @@ knitr::knit_engines$set(python = function(options) {
     "    'figure.autolayout': True,",
     "    'font.size': 12,",
     "})",
+    # The REPL echo has one cost: plotting calls return the things they drew,
+    # so plt.plot() would print "<matplotlib.lines.Line2D object at 0x7f...>"
+    # and plt.xlabel() "Text(0.5, 0, 'x')" beneath every figure. A reader
+    # running the tab as a script never sees those, so neither should the page.
+    # Anything that is, or holds, a matplotlib artist is drawn, not printed.
+    "import sys",
+    "from matplotlib.artist import Artist as _Artist",
+    "from matplotlib.container import Container as _Container",
+    "def _is_mpl(v):",
+    "    if isinstance(v, (_Artist, _Container)): return True",
+    "    return isinstance(v, (list, tuple)) and any(_is_mpl(x) for x in v)",
+    "_echo = sys.displayhook",
+    "sys.displayhook = lambda v: None if _is_mpl(v) else _echo(v)",
     sprintf("_src = open(%s).read()", shQuote(user)),
     "_g = {'__name__': '__main__'}",
     "for _node in ast.parse(_src).body:",
