@@ -78,7 +78,8 @@ from scipy import stats
 import statsmodels.formula.api as smf
 from statsmodels.stats.anova import anova_lm
 
-stats.ttest_ind(df.y[df.group == "control"], df.y[df.group == "treatment"])
+res = stats.ttest_ind(df.y[df.group == "control"], df.y[df.group == "treatment"])
+print(f"t = {res.statistic:.2f}, df = {res.df:.2f}, p = {res.pvalue:.3g}")
 fit = smf.ols("y ~ group", data=df).fit()
 anova_lm(fit).round({"sum_sq": 2, "mean_sq": 2, "F": 2})  # the ANOVA
 print(fit.summary(slim=True))  # the regression

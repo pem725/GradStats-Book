@@ -78,8 +78,9 @@ from scipy import stats
 # Group means: true trait (equal by construction) and observed composite.
 df.groupby("grp")[["trait", "composite"]].mean()
 # Independent-groups (Welch) t-test comparing the composite across groups.
-stats.ttest_ind(df.composite[df.grp == "A"],
-                df.composite[df.grp == "B"], equal_var=False)
+res = stats.ttest_ind(df.composite[df.grp == "A"],
+                      df.composite[df.grp == "B"], equal_var=False)
+print(f"t = {res.statistic:.2f}, df = {res.df:.2f}, p = {res.pvalue:.3g}")
 ```
 :::
 

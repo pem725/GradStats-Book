@@ -90,7 +90,7 @@ cor(d.x, d.y)
 import pandas as pd
 d = pd.read_csv("data/sim/appendix-d.csv")
 
-d.x.corr(d.y)
+round(float(d.x.corr(d.y)), 2)
 ```
 :::
 
@@ -125,7 +125,8 @@ import pandas as pd
 d = pd.read_csv("data/sim/appendix-d.csv")
 
 from scipy import stats
-stats.ttest_ind(d.y[d.group == "A"], d.y[d.group == "B"], equal_var=False)
+res = stats.ttest_ind(d.y[d.group == "A"], d.y[d.group == "B"], equal_var=False)
+print(f"t = {res.statistic:.2f}, df = {res.df:.2f}, p = {res.pvalue:.3g}")
 ```
 :::
 

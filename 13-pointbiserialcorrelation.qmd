@@ -57,7 +57,7 @@ cor(df.score, df.studied)   # point-biserial: just Pearson r!
 import pandas as pd
 df = pd.read_csv("data/sim/ch13-study.csv")
 
-df.score.corr(df.studied)      # point-biserial: just Pearson r!
+round(float(df.score.corr(df.studied)), 2)  # point-biserial: just Pearson r!
 ```
 :::
 
@@ -118,9 +118,11 @@ from scipy import stats
 import statsmodels.formula.api as smf
 
 # (a) test the point-biserial correlation
-stats.pearsonr(df.score, df.studied)
+res = stats.pearsonr(df.score, df.studied)
+print(f"r = {res.statistic:.2f}, p = {res.pvalue:.3g}")
 # (b) the classic two-sample t-test (pooled variance)
-stats.ttest_ind(df.score[df.studied == 0], df.score[df.studied == 1])
+res = stats.ttest_ind(df.score[df.studied == 0], df.score[df.studied == 1])
+print(f"t = {res.statistic:.2f}, df = {res.df:.2f}, p = {res.pvalue:.3g}")
 # (c) regression with the 0/1 predictor
 print(smf.ols("score ~ studied", data=df).fit().summary(slim=True))
 ```
